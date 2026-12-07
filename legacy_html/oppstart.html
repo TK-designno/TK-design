@@ -1,74 +1,134 @@
 <!DOCTYPE html>
-<html lang="nb">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Oppstartsskjema for nettside – TK-design</title>
-<link rel="icon" href="/img/logo/d.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: TK-design, varm og jordnær fagperson som sier du.
-   IDEA: et rolig steg-for-steg-skjema, ett tema per steg, så det ikke føles som et skattemelding.
-   COLOUR and TYPE: navy #11263c titler, grå-blå #5a697d tekst, oransje gradient #ff6a1b→#f59e0b fra tk-design.no. Space Grotesk 800 + Kanit.
-   LAYOUT: sentrert kort, fremdriftslinje øverst, Tilbake/Fortsett nederst. */
-:root{color-scheme:light;--ink:#11263c;--txt:#4b5a6e;--bg:#f6f7f9;--card:#fff;--line:#dfe3e9;--or:#ff6a1b;--or2:#f59e0b;--ord:#c2410c}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 Kanit,Arial,sans-serif}
-h1,h2{font-family:"Space Grotesk",Arial,sans-serif;color:var(--ink);line-height:1.1;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(30px,5vw,46px);font-weight:800}h2{font-size:clamp(22px,3vw,28px);font-weight:700}
-.top{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;align-items:center;gap:10px}
-.logo{font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}.logo span{color:var(--ord)}
-.intro{max-width:760px;margin:0 auto;padding:28px 20px 8px}
-.intro p{max-width:60ch;margin:0}
-.card{max-width:760px;margin:20px auto 60px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 50px -30px rgba(17,38,60,.35)}
-.prog{display:flex;gap:6px;margin-bottom:8px}.prog i{flex:1;height:6px;border-radius:9px;background:var(--line)}.prog i.on{background:linear-gradient(135deg,var(--or),var(--or2))}
-.stepn{font-size:14px;font-weight:500;color:var(--ord);margin-bottom:18px}
-fieldset{border:0;margin:0;padding:0;display:none}fieldset.on{display:grid;gap:18px}
-.help{margin:-6px 0 4px;font-size:15px}
-label,.lb{display:grid;gap:6px;font-weight:700;color:var(--ink);font-size:15px}
-label small,.lb small{font-weight:400;color:var(--txt)}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea{font:16px Kanit,Arial,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:110px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(255,106,27,.18)}
-.r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.r2{grid-template-columns:1fr}}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips label{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-weight:500;background:#fff}
-.chips label:has(input:checked){border-color:var(--or);background:rgba(255,106,27,.06)}
-.chips input{width:20px;height:20px;accent-color:var(--or);margin:0}
-.drop{display:grid;place-items:center;gap:4px;text-align:center;padding:26px;border:2px dashed var(--line);border-radius:16px;cursor:pointer;font-weight:500;color:var(--txt);position:relative}
-.drop:hover,.drop.over{border-color:var(--or);background:rgba(255,106,27,.04)}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop:focus-within{outline:3px solid var(--or);outline-offset:2px}
-.drop b{color:var(--ink)}
-.files{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}.files span{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:4px 10px}
-.people{display:grid;gap:12px}.person{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
-@media(max-width:600px){.person{grid-template-columns:1fr}}
-.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:0;border-radius:12px;font:700 16px Kanit,sans-serif;cursor:pointer;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 10px 24px -6px rgba(255,106,27,.45)}
-.btn:hover{filter:brightness(1.05)}
-.btn.ghost{background:#fff;border:1.5px solid var(--line);box-shadow:none}
-.btn.small{min-height:44px;padding:0 16px;font-size:15px}
-:focus-visible{outline:3px solid var(--ord);outline-offset:2px}
-.chk{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-weight:400;color:var(--txt)}.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--or);flex:none}
-.done{display:none;text-align:center}.done.on{display:block}
-.done .ok{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--or),var(--or2));color:var(--ink);font-size:36px;font-weight:700}
-.files span.bad{border-color:#b91c1c;color:#b91c1c}.files span.up{opacity:.6}
-.err{color:#b91c1c;font-size:15px;font-weight:500;display:none}.err.on{display:block}
-footer{text-align:center;font-size:14px;padding:0 20px 40px}footer a{color:var(--ink)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<div class="top"><a class="logo" href="/">tk<span>-</span>design</a></div>
-<div class="intro">
-  <h1>Nå lager vi nettsiden din</h1>
-  <p id="hei">Fyll inn det du har, så tar jeg meg av resten. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.</p>
-</div>
+<html lang="no" prefix="og: https://ogp.me/ns#">
 
-<form class="card" id="f" novalidate>
-  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppstartsskjema for ny nettside | TK-design</title>
+    <meta name="description" content="Skjema for nye kunder av TK-design: fyll inn det som trengs for å lage nettsiden.">
+    <meta name="author" content="Thomas Knutsen – TK-design">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Resource hints for faster network connections -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Preload critical fonts for immediate FCP/LCP boost and zero CLS -->
+    <link rel="preload" href="/assets/fonts/kanit-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/kanit-700.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/style.css?v=logo20261022b">
+
+    <!-- Non-blocking FontAwesome icon stylesheet -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="icon" type="image/png" href="/img/logo/d.png">
+
+    <!-- Google Analytics GA4 -->
+
+
+<script src="/js/privacy-consent.js?v=20261023-audit" data-key="tk-privacy-v1" data-ga="G-5RZVDEBBYM" data-privacy="/privacy" data-essential="Funksjoner du ber om: språkvalg og fremdrift i KI-sjekklisten. Skjemaopplysninger sendes når du selv sender inn skjemaet." data-essential-en="Requested features: language choice and AI checklist progress. Form details are sent when you submit the form." data-essential-es="Funciones solicitadas: idioma y progreso en la lista de IA. Los datos del formulario se envían al enviarlo." data-offline="true"></script>
+<script type="module" src="/js/offline-consent.js?v=20261023-audit"></script>
+
+<body class="homepage-refresh">
+    <a class="skip-link" href="#main-content">Hopp til innhold</a>
+
+    <header class="header">
+        <div class="container nav-container">
+            <a href="/" class="logo" aria-label="tk-design">
+                <img class="tk-brand-svg" src="/img/logo/tk-design-logo.svg" alt="tk-design" width="350" height="94">
+            </a>
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="/" data-i18n="nav.home">Hjem</a></li>
+                    <li><a href="/?section=about" data-i18n="nav.about">Om oss</a></li>
+                    <li class="has-dropdown">
+                        <a href="/?section=services" data-i18n="nav.services">Tjenester <i class="fas fa-chevron-down nav-chevron"></i></a>
+                        <ul class="submenu">
+                            <li><a href="/webdesign" data-i18n="nav.sub_webdesign">Webdesign & Utvikling</a></li>
+                            <li><a href="/seo" data-i18n="nav.sub_seo">SEO-Grunnoppsett</a></li>
+                            <li><a href="/support-og-vedlikehold" data-i18n="nav.sub_support">Support & Drift</a></li>
+                            <li><a href="/nettside-sjekker" data-i18n="nav.sub_analyzer">Nettside-sjekker</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/#pricing" data-i18n="nav.pricing">Priser</a></li>
+                    <li><a href="/portefolje" data-i18n="nav.portfolio">Prosjekter</a></li>
+                    <li><a href="/#advantages" data-i18n="nav.advantages">Hvorfor oss</a></li>
+                    <li><a href="/blog" data-i18n="nav.blog">Aktuelt</a></li>
+                    <li><a href="/contact" data-i18n="nav.contact">Kontakt</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch-desktop">
+                <button onclick="switchLanguage('en')" class="lang-btn">EN</button>
+                <button onclick="switchLanguage('no')" class="lang-btn active">NO</button>
+            </div>
+            <button class="menu-trigger" aria-label="Åpne meny"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="/" data-i18n="nav.home">Hjem</a></li>
+                <li><a href="/?section=about" data-i18n="nav.about">Om oss</a></li>
+                <li>
+                    <div class="mobile-nav-has-sub">
+                        <a href="/?section=services" data-i18n="nav.services">Tjenester</a>
+                        <i class="fas fa-chevron-down mobile-sub-icon"></i>
+                    </div>
+                    <ul class="mobile-submenu">
+                        <li><a href="/webdesign" data-i18n="nav.sub_webdesign">Webdesign & Utvikling</a></li>
+                        <li><a href="/seo" data-i18n="nav.sub_seo">SEO-Grunnoppsett</a></li>
+                        <li><a href="/support-og-vedlikehold" data-i18n="nav.sub_support">Support & Drift</a></li>
+                        <li><a href="/nettside-sjekker" data-i18n="nav.sub_analyzer">Nettside-sjekker</a></li>
+                    </ul>
+                </li>
+                <li><a href="/#pricing" data-i18n="nav.pricing">Priser</a></li>
+                <li><a href="/portefolje" data-i18n="nav.portfolio">Prosjekter</a></li>
+                <li><a href="/#advantages" data-i18n="nav.advantages">Hvorfor oss</a></li>
+                <li><a href="/blog" data-i18n="nav.blog">Aktuelt</a></li>
+                <li><a href="/contact" data-i18n="nav.contact">Kontakt</a></li>
+            </ul>
+
+            <div class="mobile-menu-footer">
+                <div class="mobile-contact-info">
+                    <a href="mailto:thomas@tk-design.no">thomas@tk-design.no</a>
+                    <a href="tel:+4793094615">930 94 615</a>
+                </div>
+                <div class="mobile-social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61574614704737&amp;locale=nb_NO" target="_blank"
+                        rel="nofollow noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/tkdesign777" target="_blank"
+                        rel="nofollow noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main id="main-content">
+        <section class="subpage-hero-section">
+            <div class="container">
+                <div class="subpage-hero-inner">
+                    <div class="hero-eyebrow-badge" style="margin: 0 auto 16px auto;">
+                        <span class="hero-badge-dot"></span>
+                        <span>OPPSTART AV NETTSIDE</span>
+                    </div>
+                    <h1 class="subpage-title">Nå lager vi <span class="hero-title-highlight">nettsiden din</span></h1>
+                    <p class="subpage-lead" id="hei">Fyll inn det du har, så tar jeg meg av resten. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.</p>
+                    <div class="subpage-stat-pills">
+                        <div class="subpage-stat-pill"><i class="fas fa-list-check"></i><span>7 korte steg</span></div>
+                        <div class="subpage-stat-pill"><i class="fas fa-camera"></i><span>Mobilbilder holder fint</span></div>
+                        <div class="subpage-stat-pill"><i class="fas fa-user"></i><span>Thomas følger opp</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pb_120">
+            <div class="container onb">
+                <form class="card" id="f" novalidate>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="prog" aria-hidden="true"></div>
   <p class="stepn" id="stepn" aria-live="polite"></p>
 
@@ -99,7 +159,7 @@ footer{text-align:center;font-size:14px;padding:0 20px 40px}footer a{color:var(-
   </fieldset>
 
   <fieldset data-t="Ansatte">
-    <h2>Ansatte <small style="font:400 16px Kanit">(valgfritt)</small></h2>
+    <h2>Ansatte <small style="font-weight:400;font-size:16px">(valgfritt)</small></h2>
     <p class="help">Vil dere vise hvem som jobber der? Legg inn navn og rolle, og last opp bilder i neste steg.</p>
     <div class="people" id="people"></div>
     <button class="btn ghost small" type="button" id="addp">+ Legg til person</button>
@@ -142,9 +202,57 @@ footer{text-align:center;font-size:14px;padding:0 20px 40px}footer a{color:var(-
 
   <div class="nav" id="nav"><button class="btn ghost" type="button" id="back">Tilbake</button><button class="btn" type="button" id="next">Fortsett</button></div>
 </form>
-<footer>Spørsmål? Ring Thomas på <a href="tel:+4793094615">930 94 615</a> eller send til <a href="mailto:thomas@tk-design.no">thomas@tk-design.no</a></footer>
+            </div>
+        </section>
+    </main>
 
-<script>
+
+    <footer class="footer pt_120 pb_120" style="border-top: 1px solid var(--clr-border);">
+        <div class="container">
+            <div class="footer-cta">
+                <h2 data-i18n="footer.cta">La oss starte</h2>
+            </div>
+
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p style="font-size: 20px; color: var(--clr-base); margin-bottom: 20px;" data-i18n="footer.intro">
+                        Vi bygger din digitale identitet med skreddersydd webdesign, SEO og SoMe-strategi.
+                    </p>
+                    <a href="mailto:thomas@tk-design.no"
+                        style="font-size: 30px; text-decoration: underline; color: var(--clr-base);"
+                        data-i18n="contact.email_val">thomas@tk-design.no</a>
+                </div>
+
+                <div class="footer-links" style="grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                    <a href="https://www.facebook.com/profile.php?id=61574614704737&amp;locale=nb_NO"
+                        class="social-link" target="_blank" rel="nofollow noopener noreferrer">Facebook <i
+                            class="fas fa-arrow-right"></i></a>
+                    <a href="https://www.instagram.com/tkdesign777" class="social-link" target="_blank"
+                        rel="nofollow noopener noreferrer">Instagram <i class="fas fa-arrow-right"></i></a>
+                    <a href="https://www.linkedin.com/in/thomas-knutsen-a6aa2793/" class="social-link" target="_blank"
+                        rel="nofollow noopener noreferrer">LinkedIn <i class="fas fa-arrow-right"></i></a>
+
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center"
+                style="border-top: 1px solid var(--clr-border); padding-top: 30px;">
+                <p><span data-i18n="footer.copyright">Copyright © 2026</span> <a href="/"
+                        style="color: var(--clr-base);">tk-design</a> <span data-i18n="footer.rights">All rights
+                        reserved.</span></p>
+                <div class="flex gap-4">
+                    <a href="/accessibility" style="color: var(--clr-base);"
+                        data-i18n="footer.accessibility">Accessibility Statement</a>
+                    <a href="/privacy" style="color: var(--clr-base);" data-i18n="footer.privacy">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="translations.js?v=14"></script>
+    <script defer src="translations.js?v=14"></script>
+    <script defer src="script.js?v=4"></script>
+    <script>
 {
   const f=document.getElementById('f'),fs=[...f.querySelectorAll('fieldset')],prog=f.querySelector('.prog'),stepn=document.getElementById('stepn');
   const back=document.getElementById('back'),next=document.getElementById('next');let i=0,busy=false;

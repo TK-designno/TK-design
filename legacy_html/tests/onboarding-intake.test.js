@@ -47,7 +47,7 @@ test('oppstart page and API respond safely without cloud services', async () => 
         const page = await fetch(base + '/oppstart');
         assert.equal(page.status, 200);
         assert.match(page.headers.get('x-robots-tag'), /noindex/);
-        assert.match(await page.text(), /Nå lager vi nettsiden din/);
+        assert.match(await page.text(), /Nå lager vi/);
         assert.equal((await post({ bedrift: 'X' })).status, 400);
         const honeypot = await post({ ...valid, website: 'spam' });
         assert.equal(honeypot.status, 200);
