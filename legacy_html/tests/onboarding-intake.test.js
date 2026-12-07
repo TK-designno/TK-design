@@ -32,6 +32,21 @@ test('normalizeSubmission only accepts files from this upload', () => {
     assert.deepEqual(value.filer.map(f => f.name), ['logo.png']);
 });
 
+test('normalizeSubmission keeps valid colours and font choice', () => {
+    const { value } = normalizeSubmission({ ...valid, font_stil: 'Klassisk', font_navn: 'Montserrat', fargevalg: [
+        { hex: '#ff6a1b', rolle: 'Hovedfarge' },
+        { hex: 'red', rolle: 'Aksentfarge' },
+        { hex: '#11263c', rolle: 'Ukjent' },
+        { hex: '#000000', rolle: 'Bakgrunn' }, { hex: '#111111', rolle: 'Annen' }, { hex: '#222222', rolle: 'Annen' }
+    ] });
+    assert.equal(value.font_stil, 'Klassisk');
+    assert.equal(value.font_navn, 'Montserrat');
+    assert.equal(value.fargevalg[0].hex, '#FF6A1B');
+    assert.ok(value.fargevalg.every(c => /^#[0-9A-F]{6}$/.test(c.hex)));
+    assert.ok(value.fargevalg.length <= 4);
+    assert.ok(!value.fargevalg.some(c => c.hex === 'RED'));
+});
+
 test('signHubPayload produces a verifiable HMAC', () => {
     const header = signHubPayload('s'.repeat(32), '{"a":1}', 1700000000);
     const expected = crypto.createHmac('sha256', 's'.repeat(32)).update('1700000000.{"a":1}').digest('hex');

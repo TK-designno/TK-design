@@ -66,6 +66,15 @@
 .onb .done{display:none;text-align:center}.onb .done.on{display:block}
 .onb .done .ok{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--or),var(--or2));color:var(--ink);font-size:36px;font-weight:700}
 .onb .err{color:#b91c1c;font-size:15px;font-weight:500;display:none;margin:0}.onb .err.on{display:block}
+.onb .colors{display:grid;gap:10px}.onb .crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.onb .crow input[type=color]{width:56px;height:48px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.onb .crow input.hex{width:9.5em;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase}
+.onb .crow select{font:16px Kanit,Arial,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;background:#fff}
+.onb .fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.onb .fonts label{display:flex;flex-direction:row;align-items:flex-start;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;font-weight:400}
+.onb .fonts label:has(input:checked){border-color:var(--or);background:rgba(255,106,27,.06)}
+.onb .fonts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--or);flex:none}
+.onb .fonts span{display:grid;font-size:17px;color:var(--ink);line-height:1.25}.onb .fonts small{font-size:14px;color:var(--txt);margin-top:4px;font-family:inherit}
 .onb .hp{position:absolute;left:-9999px;width:1px;height:1px}
 @media(prefers-reduced-motion:reduce){.onb *{transition:none!important}}
 </style>
@@ -212,7 +221,19 @@
     <p class="help">Bilder av lokalet, av dere som jobber og av ferdige jobber gjør mest for siden. Mobilbilder holder fint.</p>
     <div class="lb">Logo<div class="drop"><input type="file" name="logo" accept="image/*,.svg,.pdf,.ai,.eps"><b>Velg fil eller dra den hit</b><span>SVG, PNG eller PDF</span></div><div class="files"></div></div>
     <div class="lb">Bilder<div class="drop"><input type="file" name="bilder" accept="image/*" multiple><b>Velg bilder eller dra dem hit</b><span>Så mange du vil</span></div><div class="files"></div></div>
-    <label>Farger eller stil dere ønsker<input type="text" name="farger" placeholder="For eksempel mørk og rød, eller lys og enkel"></label>
+    <div class="lb">Farger <small>Har dere faste farger, for eksempel fra logoen? Velg på fargehjulet eller skriv inn fargekoden. Opptil fire farger.</small>
+      <div class="colors" id="colors"></div>
+      <button class="btn ghost small" type="button" id="addc">+ Legg til farge</button></div>
+    <div class="lb" role="radiogroup" aria-label="Skrifttype">Skrifttype <small>Hvilken stil passer dere best?</small>
+      <div class="fonts">
+        <label><input type="radio" name="font_stil" value="Ingen preferanse" checked><span>Ingen preferanse<small>Thomas foreslår</small></span></label>
+        <label><input type="radio" name="font_stil" value="Moderne og ren"><span style="font-family:Helvetica,Arial,sans-serif">Moderne og ren<small>Aa Bb 123</small></span></label>
+        <label><input type="radio" name="font_stil" value="Klassisk"><span style="font-family:Georgia,'Times New Roman',serif">Klassisk<small>Aa Bb 123</small></span></label>
+        <label><input type="radio" name="font_stil" value="Kraftig og tydelig"><span style="font-family:'Arial Black',Impact,sans-serif;font-weight:900">Kraftig og tydelig<small>Aa Bb 123</small></span></label>
+        <label><input type="radio" name="font_stil" value="Personlig og håndskrevet"><span style="font-family:'Segoe Script','Brush Script MT','Snell Roundhand',cursive">Personlig<small>Aa Bb 123</small></span></label>
+      </div></div>
+    <label>Bruker dere en bestemt font? <small>For eksempel fra logoen eller trykksaker</small><input type="text" name="font_navn" placeholder="Navn på fonten, hvis dere vet"></label>
+    <label>Stil dere ønsker<input type="text" name="farger" placeholder="For eksempel mørk og rød, eller lys og enkel"></label>
   </fieldset>
 
   <fieldset data-t="Spørsmål">
@@ -299,6 +320,16 @@
   const back=document.getElementById('back'),next=document.getElementById('next');let i=0,busy=false;
   const uploadId=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
   const files=[];const pending=new Set();
+  // Farger: fargehjul og fargekode holdes like
+  const colors=document.getElementById('colors'),addc=document.getElementById('addc'),ROLES=['Hovedfarge','Aksentfarge','Bakgrunn','Annen'];
+  const addColor=()=>{if(colors.children.length>=4)return;const n=colors.children.length,d=document.createElement('div');d.className='crow';
+    d.innerHTML=`<input type="color" value="#ff6a1b" aria-label="Velg farge ${n+1}"><input class="hex" type="text" value="#FF6A1B" maxlength="7" aria-label="Fargekode ${n+1}" inputmode="text" autocomplete="off"><select aria-label="Hva fargen brukes til">${ROLES.map((r,i)=>`<option${i===Math.min(n,3)?' selected':''}>${r}</option>`).join('')}</select><button class="btn ghost small" type="button">Fjern</button>`;
+    const [pick,hex,,rm]=d.querySelectorAll('input,input,select,button');const sel=d.querySelector('select');
+    pick.addEventListener('input',()=>{hex.value=pick.value.toUpperCase()});
+    hex.addEventListener('input',()=>{let v=hex.value.trim();if(v&&v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v))pick.value=v.toLowerCase()});
+    hex.addEventListener('blur',()=>{hex.value=pick.value.toUpperCase()});
+    d.querySelector('button').onclick=()=>{d.remove();addc.hidden=false};colors.appendChild(d);addc.hidden=colors.children.length>=4};
+  addc.addEventListener('click',addColor);
   // Kundens navn fra lenken, for eksempel ?kunde=Mandal%20Bilskade
   const k=(new URLSearchParams(location.search).get('kunde')||'').slice(0,200);
   if(k){document.getElementById('bedrift').value=k;document.getElementById('hei').textContent=`Hei! Her fyller du inn det jeg trenger for å lage nettsiden til ${k}. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.`}
@@ -314,7 +345,7 @@
     try{
       if(pending.size){next.textContent='Laster opp bilder …';await Promise.allSettled([...pending])}
       next.textContent='Sender …';
-      const data={uploadId,samtykke:true,website:f.elements.website.value,ansatte_samtykke:!!f.elements.ansatte_samtykke.checked,filer:files.filter(Boolean)};
+      const data={uploadId,samtykke:true,website:f.elements.website.value,ansatte_samtykke:!!f.elements.ansatte_samtykke.checked,filer:files.filter(Boolean),font_stil:(f.querySelector('input[name=font_stil]:checked')||{}).value||'',fargevalg:[...colors.querySelectorAll('.crow')].map(r=>({hex:r.querySelector('input[type=color]').value,rolle:r.querySelector('select').value}))};
       for(const el of f.elements){if(el.name&&['text','email','tel','url','textarea'].includes(el.type)&&!/^ansatt\d/.test(el.name)&&el.name!=='website')data[el.name]=el.value}
       data.ansatte=[...document.querySelectorAll('.person')].map(p=>({navn:p.querySelector('[name$=_navn]').value,rolle:p.querySelector('[name$=_rolle]').value}));
       const r=await fetch('/api/oppstart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
