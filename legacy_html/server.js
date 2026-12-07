@@ -4328,6 +4328,20 @@ app.delete("/api/social-planner/entries/:entryId", async (req, res) => {
   }
 });
 
+require("./js/onboarding-intake").installOnboardingRoutes(app, {
+  createRateLimiter,
+  uploadBufferToFirebaseStorage,
+  upsertFirestoreDocument,
+  hasFirebaseServerCredentials,
+  getFetch,
+});
+
+// Oppstartsskjema for nye kunder. Lenkes til direkte og skal ikke indekseres.
+app.get(["/oppstart", "/oppstart/"], (req, res) => {
+  res.set("X-Robots-Tag", "noindex, nofollow");
+  res.sendFile(path.join(__dirname, "oppstart.html"));
+});
+
 require("./js/marketing-agent").installMarketingAgentRoutes(app, {
   getAdminInstance,
   hasFirebaseServerCredentials,

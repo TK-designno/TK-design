@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oppstartsskjema for nettside – TK-design</title>
+<link rel="icon" href="/img/logo/d.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: TK-design, varm og jordnær fagperson som sier du.
+   IDEA: et rolig steg-for-steg-skjema, ett tema per steg, så det ikke føles som et skattemelding.
+   COLOUR and TYPE: navy #11263c titler, grå-blå #5a697d tekst, oransje gradient #ff6a1b→#f59e0b fra tk-design.no. Space Grotesk 800 + Kanit.
+   LAYOUT: sentrert kort, fremdriftslinje øverst, Tilbake/Fortsett nederst. */
+:root{color-scheme:light;--ink:#11263c;--txt:#4b5a6e;--bg:#f6f7f9;--card:#fff;--line:#dfe3e9;--or:#ff6a1b;--or2:#f59e0b;--ord:#c2410c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 Kanit,Arial,sans-serif}
+h1,h2{font-family:"Space Grotesk",Arial,sans-serif;color:var(--ink);line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}h2{font-size:clamp(22px,3vw,28px);font-weight:700}
+.top{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;align-items:center;gap:10px}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}.logo span{color:var(--ord)}
+.intro{max-width:760px;margin:0 auto;padding:28px 20px 8px}
+.intro p{max-width:60ch;margin:0}
+.card{max-width:760px;margin:20px auto 60px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 50px -30px rgba(17,38,60,.35)}
+.prog{display:flex;gap:6px;margin-bottom:8px}.prog i{flex:1;height:6px;border-radius:9px;background:var(--line)}.prog i.on{background:linear-gradient(135deg,var(--or),var(--or2))}
+.stepn{font-size:14px;font-weight:500;color:var(--ord);margin-bottom:18px}
+fieldset{border:0;margin:0;padding:0;display:none}fieldset.on{display:grid;gap:18px}
+.help{margin:-6px 0 4px;font-size:15px}
+label,.lb{display:grid;gap:6px;font-weight:700;color:var(--ink);font-size:15px}
+label small,.lb small{font-weight:400;color:var(--txt)}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{font:16px Kanit,Arial,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(255,106,27,.18)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.r2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-weight:500;background:#fff}
+.chips label:has(input:checked){border-color:var(--or);background:rgba(255,106,27,.06)}
+.chips input{width:20px;height:20px;accent-color:var(--or);margin:0}
+.drop{display:grid;place-items:center;gap:4px;text-align:center;padding:26px;border:2px dashed var(--line);border-radius:16px;cursor:pointer;font-weight:500;color:var(--txt);position:relative}
+.drop:hover,.drop.over{border-color:var(--or);background:rgba(255,106,27,.04)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop:focus-within{outline:3px solid var(--or);outline-offset:2px}
+.drop b{color:var(--ink)}
+.files{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}.files span{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:4px 10px}
+.people{display:grid;gap:12px}.person{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:600px){.person{grid-template-columns:1fr}}
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:0;border-radius:12px;font:700 16px Kanit,sans-serif;cursor:pointer;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 10px 24px -6px rgba(255,106,27,.45)}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);box-shadow:none}
+.btn.small{min-height:44px;padding:0 16px;font-size:15px}
+:focus-visible{outline:3px solid var(--ord);outline-offset:2px}
+.chk{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-weight:400;color:var(--txt)}.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--or);flex:none}
+.done{display:none;text-align:center}.done.on{display:block}
+.done .ok{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--or),var(--or2));color:var(--ink);font-size:36px;font-weight:700}
+.files span.bad{border-color:#b91c1c;color:#b91c1c}.files span.up{opacity:.6}
+.err{color:#b91c1c;font-size:15px;font-weight:500;display:none}.err.on{display:block}
+footer{text-align:center;font-size:14px;padding:0 20px 40px}footer a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="/">tk<span>-</span>design</a></div>
+<div class="intro">
+  <h1>Nå lager vi nettsiden din</h1>
+  <p id="hei">Fyll inn det du har, så tar jeg meg av resten. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.</p>
+</div>
+
+<form class="card" id="f" novalidate>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+  <div class="prog" aria-hidden="true"></div>
+  <p class="stepn" id="stepn" aria-live="polite"></p>
+
+  <fieldset class="on" data-t="Kontaktinfo">
+    <h2>Kontaktinfo</h2>
+    <p class="help">Det som skal stå på nettsiden, og hvor henvendelser skal sendes.</p>
+    <div class="r2"><label>Bedriftens navn<input type="text" name="bedrift" id="bedrift" autocomplete="organization" required></label><label>Org.nr <small>(valgfritt)</small><input type="text" name="orgnr" inputmode="numeric"></label></div>
+    <div class="r2"><label>Ditt navn<input type="text" name="navn" autocomplete="name" required></label><label>Din e-post<input type="email" name="epost" autocomplete="email" required></label></div>
+    <div class="r2"><label>Telefon på nettsiden<input type="tel" name="tlf" autocomplete="tel"></label><label>E-post på nettsiden<input type="email" name="epost_side"></label></div>
+    <label>Hvor skal meldinger fra kontaktskjemaet gå? <small>E-postadresse</small><input type="email" name="epost_skjema"></label>
+    <label>Adresse<input type="text" name="adresse" autocomplete="street-address"></label>
+    <label>Åpningstider <small>Ta gjerne med lunsj, ferie og andre unntak</small><textarea name="apningstider" rows="3" placeholder="Man–fre 08.00–16.00"></textarea></label>
+    <p class="err" id="e1">Fyll inn bedriftens navn, ditt navn og e-posten din, så jeg kan svare deg.</p>
+  </fieldset>
+
+  <fieldset data-t="Tjenester">
+    <h2>Hva gjør dere?</h2>
+    <label>Tjenester eller produkter <small>Én per linje, gjerne med en setning om hver</small><textarea name="tjenester" rows="6"></textarea></label>
+    <label>Hva vil du at besøkende skal gjøre på siden? <small>For eksempel ringe, sende skjema, bestille time</small><textarea name="mal" rows="3"></textarea></label>
+    <label>Samarbeidspartnere, avtaler eller godkjenninger som skal nevnes<textarea name="partnere" rows="3"></textarea></label>
+  </fieldset>
+
+  <fieldset data-t="Om bedriften">
+    <h2>Om bedriften</h2>
+    <label>Hvem er dere, og hvorfor skal kundene velge dere? <small>Skriv som du ville sagt det til en kunde</small><textarea name="om" rows="6"></textarea></label>
+    <div class="r2"><label>Hvor lenge har dere holdt på?<input type="text" name="erfaring"></label><label>Hvilke områder kommer kundene fra?<input type="text" name="omrade" placeholder="Mandal, Lindesnes"></label></div>
+    <label>Nettsider du liker <small>Lenker, og gjerne hva du liker ved dem</small><textarea name="inspirasjon" rows="3"></textarea></label>
+  </fieldset>
+
+  <fieldset data-t="Ansatte">
+    <h2>Ansatte <small style="font:400 16px Kanit">(valgfritt)</small></h2>
+    <p class="help">Vil dere vise hvem som jobber der? Legg inn navn og rolle, og last opp bilder i neste steg.</p>
+    <div class="people" id="people"></div>
+    <button class="btn ghost small" type="button" id="addp">+ Legg til person</button>
+    <label class="chk"><input type="checkbox" name="ansatte_samtykke"> De som vises har sagt ja til å være med på nettsiden</label>
+  </fieldset>
+
+  <fieldset data-t="Bilder">
+    <h2>Bilder og logo</h2>
+    <p class="help">Bilder av lokalet, av dere som jobber og av ferdige jobber gjør mest for siden. Mobilbilder holder fint.</p>
+    <div class="lb">Logo<div class="drop"><input type="file" name="logo" accept="image/*,.svg,.pdf,.ai,.eps"><b>Velg fil eller dra den hit</b><span>SVG, PNG eller PDF</span></div><div class="files"></div></div>
+    <div class="lb">Bilder<div class="drop"><input type="file" name="bilder" accept="image/*" multiple><b>Velg bilder eller dra dem hit</b><span>Så mange du vil</span></div><div class="files"></div></div>
+    <label>Farger eller stil dere ønsker<input type="text" name="farger" placeholder="For eksempel mørk og rød, eller lys og enkel"></label>
+  </fieldset>
+
+  <fieldset data-t="Spørsmål">
+    <h2>Spørsmål kundene ofte stiller</h2>
+    <p class="help">Disse blir en egen del på siden, og hjelper også Google og AI-søk å forstå hva dere gjør.</p>
+    <label>Spørsmål og svar <small>Skriv spørsmålet på én linje og svaret under</small><textarea name="faq" rows="8"></textarea></label>
+  </fieldset>
+
+  <fieldset data-t="Tilganger">
+    <h2>Lenker og tilganger</h2>
+    <div class="r2"><label>Facebook<input type="url" name="facebook" placeholder="https://"></label><label>Instagram<input type="url" name="instagram" placeholder="https://"></label></div>
+    <label>Google-bedriftsprofil<input type="url" name="google" placeholder="https://"></label>
+    <div class="r2"><label>Domene<input type="text" name="domene" placeholder="bedriften.no"></label><label>Hvor er domenet registrert? <small>Hvis du vet</small><input type="text" name="domene_hos" placeholder="Domeneshop, One.com …"></label></div>
+    <label>Hvem skal kunne logge inn og endre tekst og bilder?<textarea name="admin" rows="2" placeholder="Navn og e-post"></textarea></label>
+    <p class="help">Ikke skriv passord her. Vi ordner tilganger sammen på en trygg måte.</p>
+    <label>Noe mer jeg bør vite?<textarea name="annet" rows="3"></textarea></label>
+    <label class="chk"><input type="checkbox" id="samtykke"> Jeg godkjenner at TK-design lagrer det jeg sender, for å lage og følge opp nettsiden. <a href="/privacy" target="_blank" rel="noopener">Personvern</a></label>
+    <p class="err" id="e2">Kryss av for at vi kan lagre opplysningene.</p>
+    <p class="err" id="e3" role="alert"></p>
+  </fieldset>
+
+  <div class="done" id="done">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2>Takk, nå har jeg det jeg trenger</h2>
+    <p>Jeg går gjennom det du har sendt, og tar kontakt hvis noe mangler. Du hører fra meg innen én arbeidsdag.</p>
+    <p style="font-size:15px">Thomas Knutsen, TK-design · 930 94 615</p>
+  </div>
+
+  <div class="nav" id="nav"><button class="btn ghost" type="button" id="back">Tilbake</button><button class="btn" type="button" id="next">Fortsett</button></div>
+</form>
+<footer>Spørsmål? Ring Thomas på <a href="tel:+4793094615">930 94 615</a> eller send til <a href="mailto:thomas@tk-design.no">thomas@tk-design.no</a></footer>
+
+<script>
+{
+  const f=document.getElementById('f'),fs=[...f.querySelectorAll('fieldset')],prog=f.querySelector('.prog'),stepn=document.getElementById('stepn');
+  const back=document.getElementById('back'),next=document.getElementById('next');let i=0,busy=false;
+  const uploadId=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
+  const files=[];const pending=new Set();
+  // Kundens navn fra lenken, for eksempel ?kunde=Mandal%20Bilskade
+  const k=(new URLSearchParams(location.search).get('kunde')||'').slice(0,200);
+  if(k){document.getElementById('bedrift').value=k;document.getElementById('hei').textContent=`Hei! Her fyller du inn det jeg trenger for å lage nettsiden til ${k}. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.`}
+  prog.innerHTML=fs.map(()=>'<i></i>').join('');
+  const show=n=>{fs.forEach((x,j)=>x.classList.toggle('on',j===n));[...prog.children].forEach((x,j)=>x.classList.toggle('on',j<=n));
+    stepn.textContent=`Steg ${n+1} av ${fs.length}: ${fs[n].dataset.t}`;back.style.visibility=n?'visible':'hidden';next.textContent=n===fs.length-1?'Send inn':'Fortsett';i=n};
+  const ok1=()=>{const r=['bedrift','navn','epost'].every(n=>f.elements[n].value.trim())&&f.elements.epost.checkValidity();document.getElementById('e1').classList.toggle('on',!r);return r};
+  const e3=document.getElementById('e3');const err=t=>{e3.textContent=t;e3.classList.toggle('on',!!t)};
+  next.addEventListener('click',async()=>{if(busy)return;if(i===0&&!ok1())return;
+    if(i<fs.length-1){show(i+1);f.scrollIntoView({behavior:'smooth'});return}
+    const c=document.getElementById('samtykke').checked;document.getElementById('e2').classList.toggle('on',!c);if(!c)return;
+    busy=true;next.disabled=true;err('');
+    try{
+      if(pending.size){next.textContent='Laster opp bilder …';await Promise.allSettled([...pending])}
+      next.textContent='Sender …';
+      const data={uploadId,samtykke:true,website:f.elements.website.value,ansatte_samtykke:!!f.elements.ansatte_samtykke.checked,filer:files.filter(Boolean)};
+      for(const el of f.elements){if(el.name&&['text','email','tel','url','textarea'].includes(el.type)&&!/^ansatt\d/.test(el.name)&&el.name!=='website')data[el.name]=el.value}
+      data.ansatte=[...document.querySelectorAll('.person')].map(p=>({navn:p.querySelector('[name$=_navn]').value,rolle:p.querySelector('[name$=_rolle]').value}));
+      const r=await fetch('/api/oppstart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.success)throw new Error(j.error||'Noe gikk galt.');
+      fs.forEach(x=>x.classList.remove('on'));prog.style.display='none';stepn.style.display='none';document.getElementById('nav').style.display='none';document.getElementById('done').classList.add('on');f.scrollIntoView({behavior:'smooth'});
+    }catch(e){err(e.message+' Svarene dine er ikke borte, så du kan prøve igjen.');next.textContent='Send inn'}
+    finally{busy=false;next.disabled=false}
+  });
+  back.addEventListener('click',()=>i&&show(i-1));
+  // ansatte
+  const people=document.getElementById('people');let pn=0;
+  const addP=()=>{pn++;const d=document.createElement('div');d.className='person';d.innerHTML=`<label>Navn<input type="text" name="ansatt${pn}_navn"></label><label>Rolle<input type="text" name="ansatt${pn}_rolle"></label><button class="btn ghost small" type="button" aria-label="Fjern person">Fjern</button>`;d.querySelector('button').onclick=()=>d.remove();people.appendChild(d)};
+  addP();document.getElementById('addp').addEventListener('click',addP);
+  // Bilder gjøres mindre i nettleseren før opplasting
+  const shrink=file=>new Promise(res=>{if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<900000)return res(file);
+    const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=2000,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      c.toBlob(b=>res(b?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file),'image/jpeg',.85)};img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u});
+  const send=async(file,kind,tag)=>{const small=await shrink(file);if(small.size>8*1024*1024)throw new Error('større enn 8 MB');
+    const fd=new FormData();fd.append('uploadId',uploadId);fd.append('kind',kind);fd.append('file',small,small.name);
+    const r=await fetch('/api/oppstart/fil',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.error||'feilet');return j.file};
+  document.querySelectorAll('.drop').forEach(z=>{const inp=z.querySelector('input'),out=z.parentElement.querySelector('.files'),kind=inp.name==='logo'?'logo':'bilder';
+    const take=list=>{[...list].slice(0,40-files.length).forEach(file=>{const tag=document.createElement('span');tag.className='up';tag.textContent=file.name+' …';out.appendChild(tag);
+      const p=send(file,kind).then(x=>{files.push(x);tag.className='';tag.textContent=file.name+' ✓'}).catch(e=>{tag.className='bad';tag.textContent=file.name+': '+e.message}).finally(()=>pending.delete(p));pending.add(p)});inp.value=''};
+    inp.addEventListener('change',()=>take(inp.files));
+    ['dragenter','dragover'].forEach(e=>z.addEventListener(e,ev=>{ev.preventDefault();z.classList.add('over')}));['dragleave','drop'].forEach(e=>z.addEventListener(e,()=>z.classList.remove('over')));
+    z.addEventListener('drop',ev=>{ev.preventDefault();take(ev.dataTransfer.files)})});
+  show(0);
+}
+</script>
+</body>
+</html>
