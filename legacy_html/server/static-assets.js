@@ -5,7 +5,7 @@ const assetRoots = new Set(['assets', 'img', 'speed-test', 'nettside-sjekker-dis
 const browserScripts = new Set([
     'contact-page.js', 'cookies.js', 'documents.js', 'firebase-client.js',
     'firebase-config.js', 'service-content.js', 'speed-insights-init.js',
-    'privacy-consent.js', 'offline-consent.js'
+    'offline-consent.js'
 ]);
 
 function isPublicStaticPath(requestPath) {

@@ -1,1 +1,0 @@
-../legacy_html/js/privacy-consent.js
