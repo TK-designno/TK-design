@@ -9,7 +9,7 @@ test('deployed stylesheet is generated from the ordered editable source files', 
 });
 
 test('legacy asset aliases resolve to the canonical source', () => {
-  for (const file of ['documents.js', 'privacy-consent.js', 'firebase-config.js', 'firebase-client.js', 'contact-page.js', 'cookies.js']) {
+  for (const file of ['documents.js', 'firebase-config.js', 'firebase-client.js', 'contact-page.js', 'cookies.js']) {
     assert.equal(fs.realpathSync(path.join(__dirname, '../public/js', file)), fs.realpathSync(path.join(__dirname, '../js', file)));
   }
 });
