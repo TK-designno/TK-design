@@ -289,6 +289,10 @@ try {
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 const app = express();
+const {
+  setStaticCacheHeaders,
+  CONTENT_CACHE,
+} = require("./server/cache-headers");
 // Sikkerhet: Siden appen kjører bak en proxy (Vercel/Firebase), stol på proxyen
 // for å fange opp ekte IP-adresse via req.ip
 app.set('trust proxy', 1);
@@ -2066,6 +2070,7 @@ app.get("/translations.js", (req, res) => {
   try {
     const content = readDashboardContent();
     res.type("application/javascript");
+    res.setHeader("Cache-Control", CONTENT_CACHE);
     res.send(serializeDashboardContent(content));
   } catch (error) {
     console.error("Error serving translations.js:", error);
@@ -2081,6 +2086,7 @@ app.get("/data/posts.json", async (req, res) => {
     const posts = decorateBlogPostsWithResolvedLinks(
       await readSiteDataWithFallback("posts", readBlogPosts),
     );
+    res.setHeader("Cache-Control", CONTENT_CACHE);
     res.json(posts);
   } catch (error) {
     console.error("Error serving posts.json:", error);
@@ -2103,6 +2109,7 @@ app.get("/data/seo.json", async (req, res) => {
 app.get(["/admin/custom-style.css", "/custom-style.css"], async (req, res) => {
   try {
     const cssText = await readStyleCssWithFallback(readCustomStyleCss);
+    res.setHeader("Cache-Control", CONTENT_CACHE);
     res.type("text/css").send(cssText || "");
   } catch (error) {
     console.error("Error serving custom-style.css:", error);
@@ -5008,11 +5015,18 @@ app.get(
 );
 
 // Visittkort static assets
-app.use("/visittkort", express.static(path.join(__dirname, "visittkort")));
+app.use(
+  "/visittkort",
+  express.static(path.join(__dirname, "visittkort"), {
+    setHeaders: setStaticCacheHeaders,
+  }),
+);
 
 // Explicit page/data routes above remain public; source and private files do not.
 const { isPublicStaticPath } = require("./server/static-assets");
-const publicAssets = express.static(__dirname);
+const publicAssets = express.static(__dirname, {
+  setHeaders: setStaticCacheHeaders,
+});
 app.use((req, res, next) => {
   if (!isPublicStaticPath(req.path)) return res.sendStatus(404);
   return publicAssets(req, res, next);
