@@ -165,11 +165,11 @@
                         <span>OPPSTART AV NETTSIDE</span>
                     </div>
                     <h1 class="subpage-title">Nå lager vi <span class="hero-title-highlight">nettsiden din</span></h1>
-                    <p class="subpage-lead" id="hei">Fyll inn det du har, så tar jeg meg av resten. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.</p>
+                    <p class="subpage-lead" id="hei">Fyll inn det du har, så tar vi oss av resten. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.</p>
                     <div class="subpage-stat-pills">
                         <div class="subpage-stat-pill"><i class="fas fa-list-check"></i><span>7 korte steg</span></div>
                         <div class="subpage-stat-pill"><i class="fas fa-camera"></i><span>Mobilbilder holder fint</span></div>
-                        <div class="subpage-stat-pill"><i class="fas fa-user"></i><span>Thomas følger opp</span></div>
+                        <div class="subpage-stat-pill"><i class="fas fa-user"></i><span>Vi følger opp</span></div>
                     </div>
                 </div>
             </div>
@@ -191,7 +191,7 @@
     <label>Hvor skal meldinger fra kontaktskjemaet gå? <small>E-postadresse</small><input type="email" name="epost_skjema"></label>
     <label>Adresse<input type="text" name="adresse" autocomplete="street-address"></label>
     <label>Åpningstider <small>Ta gjerne med lunsj, ferie og andre unntak</small><textarea name="apningstider" rows="3" placeholder="Man–fre 08.00–16.00"></textarea></label>
-    <p class="err" id="e1">Fyll inn bedriftens navn, ditt navn og e-posten din, så jeg kan svare deg.</p>
+    <p class="err" id="e1">Fyll inn bedriftens navn, ditt navn og e-posten din, så vi kan svare deg.</p>
   </fieldset>
 
   <fieldset data-t="Tjenester">
@@ -226,7 +226,7 @@
       <button class="btn ghost small" type="button" id="addc">+ Legg til farge</button></div>
     <div class="lb" role="radiogroup" aria-label="Skrifttype">Skrifttype <small>Hvilken stil passer dere best?</small>
       <div class="fonts">
-        <label><input type="radio" name="font_stil" value="Ingen preferanse" checked><span>Ingen preferanse<small>Thomas foreslår</small></span></label>
+        <label><input type="radio" name="font_stil" value="Ingen preferanse" checked><span>Ingen preferanse<small>Vi foreslår</small></span></label>
         <label><input type="radio" name="font_stil" value="Moderne og ren"><span style="font-family:Helvetica,Arial,sans-serif">Moderne og ren<small>Aa Bb 123</small></span></label>
         <label><input type="radio" name="font_stil" value="Klassisk"><span style="font-family:Georgia,'Times New Roman',serif">Klassisk<small>Aa Bb 123</small></span></label>
         <label><input type="radio" name="font_stil" value="Kraftig og tydelig"><span style="font-family:'Arial Black',Impact,sans-serif;font-weight:900">Kraftig og tydelig<small>Aa Bb 123</small></span></label>
@@ -249,7 +249,7 @@
     <div class="r2"><label>Domene<input type="text" name="domene" placeholder="bedriften.no"></label><label>Hvor er domenet registrert? <small>Hvis du vet</small><input type="text" name="domene_hos" placeholder="Domeneshop, One.com …"></label></div>
     <label>Hvem skal kunne logge inn og endre tekst og bilder?<textarea name="admin" rows="2" placeholder="Navn og e-post"></textarea></label>
     <p class="help">Ikke skriv passord her. Vi ordner tilganger sammen på en trygg måte.</p>
-    <label>Noe mer jeg bør vite?<textarea name="annet" rows="3"></textarea></label>
+    <label>Noe mer vi bør vite?<textarea name="annet" rows="3"></textarea></label>
     <label class="chk"><input type="checkbox" id="samtykke"> Jeg godkjenner at TK-design lagrer det jeg sender, for å lage og følge opp nettsiden. <a href="/privacy" target="_blank" rel="noopener">Personvern</a></label>
     <p class="err" id="e2">Kryss av for at vi kan lagre opplysningene.</p>
     <p class="err" id="e3" role="alert"></p>
@@ -257,9 +257,9 @@
 
   <div class="done" id="done">
     <div class="ok" aria-hidden="true">✓</div>
-    <h2>Takk, nå har jeg det jeg trenger</h2>
-    <p>Jeg går gjennom det du har sendt, og tar kontakt hvis noe mangler. Du hører fra meg innen én arbeidsdag.</p>
-    <p style="font-size:15px">Thomas Knutsen, TK-design · 930 94 615</p>
+    <h2>Takk, nå har vi det vi trenger</h2>
+    <p>Vi går gjennom det du har sendt, og tar kontakt hvis noe mangler. Du hører fra oss innen én arbeidsdag.</p>
+    <p style="font-size:15px">TK-design · 930 94 615</p>
   </div>
 
   <div class="nav" id="nav"><button class="btn ghost" type="button" id="back">Tilbake</button><button class="btn" type="button" id="next">Fortsett</button></div>
@@ -332,7 +332,7 @@
   addc.addEventListener('click',addColor);
   // Kundens navn fra lenken, for eksempel ?kunde=Mandal%20Bilskade
   const k=(new URLSearchParams(location.search).get('kunde')||'').slice(0,200);
-  if(k){document.getElementById('bedrift').value=k;document.getElementById('hei').textContent=`Hei! Her fyller du inn det jeg trenger for å lage nettsiden til ${k}. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.`}
+  if(k){document.getElementById('bedrift').value=k;document.getElementById('hei').textContent=`Hei! Her fyller du inn det vi trenger for å lage nettsiden til ${k}. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.`}
   prog.innerHTML=fs.map(()=>'<i></i>').join('');
   const show=n=>{fs.forEach((x,j)=>x.classList.toggle('on',j===n));[...prog.children].forEach((x,j)=>x.classList.toggle('on',j<=n));
     stepn.textContent=`Steg ${n+1} av ${fs.length}: ${fs[n].dataset.t}`;back.style.visibility=n?'visible':'hidden';next.textContent=n===fs.length-1?'Send inn':'Fortsett';i=n};
