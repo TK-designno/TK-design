@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="no" prefix="og: https://ogp.me/ns#">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppstartsskjema for ny nettside | TK-design</title>
+    <meta name="description" content="Skjema for nye kunder av TK-design: fyll inn det som trengs for å lage nettsiden.">
+    <meta name="author" content="Thomas Knutsen – TK-design">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Resource hints for faster network connections -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Preload critical fonts for immediate FCP/LCP boost and zero CLS -->
+    <link rel="preload" href="/assets/fonts/kanit-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/kanit-700.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/style.css?v=logo20261022b">
+
+    <!-- Non-blocking FontAwesome icon stylesheet -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="icon" type="image/png" href="/img/logo/d.png">
+
+    <!-- Google Analytics GA4 -->
+
+
+<script src="/js/privacy-consent.js?v=20261023-audit" data-key="tk-privacy-v1" data-ga="G-5RZVDEBBYM" data-privacy="/privacy" data-essential="Funksjoner du ber om: språkvalg og fremdrift i KI-sjekklisten. Skjemaopplysninger sendes når du selv sender inn skjemaet." data-essential-en="Requested features: language choice and AI checklist progress. Form details are sent when you submit the form." data-essential-es="Funciones solicitadas: idioma y progreso en la lista de IA. Los datos del formulario se envían al enviarlo." data-offline="true"></script>
+<script type="module" src="/js/offline-consent.js?v=20261023-audit"></script>
+
+<style>
+/* Oppstartsskjema: skjemaet ligger i nettsidens vanlige topp og bunn. Stilen gjelder bare innenfor .onb. */
+.onb{--ink:#11263c;--txt:#4b5a6e;--line:#dfe3e9;--or:#ff6a1b;--or2:#f59e0b;--ord:#c2410c;max-width:780px;margin:0 auto;color:var(--txt);font-size:17px;line-height:1.6}
+.onb *{box-sizing:border-box;min-width:0}
+.onb h2{color:var(--ink);font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.15;margin:0 0 .4em}
+.onb .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 50px -30px rgba(17,38,60,.35);position:relative}
+.onb .prog{display:flex;gap:6px;margin-bottom:8px}.onb .prog i{flex:1;height:6px;border-radius:9px;background:var(--line)}.onb .prog i.on{background:linear-gradient(135deg,var(--or),var(--or2))}
+.onb .stepn{font-size:14px;font-weight:500;color:var(--ord);margin:0 0 18px}
+.onb fieldset{border:0;margin:0;padding:0;display:none}.onb fieldset.on{display:grid;gap:18px}
+.onb .help{margin:-6px 0 4px;font-size:15px}
+.onb label,.onb .lb{display:grid;gap:6px;font-weight:700;color:var(--ink);font-size:15px}
+.onb label small,.onb .lb small{font-weight:400;color:var(--txt)}
+.onb input[type=text],.onb input[type=email],.onb input[type=tel],.onb input[type=url],.onb textarea{font:16px Kanit,Arial,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.onb textarea{min-height:110px;resize:vertical}
+.onb input:focus,.onb textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(255,106,27,.18)}
+.onb .r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.onb .r2{grid-template-columns:1fr}}
+.onb .drop{display:grid;place-items:center;gap:4px;text-align:center;padding:26px;border:2px dashed var(--line);border-radius:16px;cursor:pointer;font-weight:500;color:var(--txt);position:relative}
+.onb .drop:hover,.onb .drop.over{border-color:var(--or);background:rgba(255,106,27,.04)}
+.onb .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.onb .drop:focus-within{outline:3px solid var(--or);outline-offset:2px}
+.onb .drop b{color:var(--ink)}
+.onb .files{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}.onb .files span{background:#f6f7f9;border:1px solid var(--line);border-radius:9px;padding:4px 10px}
+.onb .files span.bad{border-color:#b91c1c;color:#b91c1c}.onb .files span.up{opacity:.6}
+.onb .people{display:grid;gap:12px}.onb .person{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:600px){.onb .person{grid-template-columns:1fr}}
+.onb .nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap}
+.onb .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:0;border-radius:12px;font:700 16px Kanit,sans-serif;cursor:pointer;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 10px 24px -6px rgba(255,106,27,.45)}
+.onb .btn:hover{filter:brightness(1.05)}.onb .btn:disabled{opacity:.7;cursor:wait}
+.onb .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.onb .btn.small{min-height:44px;padding:0 16px;font-size:15px}
+.onb :focus-visible{outline:3px solid var(--ord);outline-offset:2px}
+.onb .chk{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-weight:400;color:var(--txt)}.onb .chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--or);flex:none}
+.onb .chk a{color:var(--ord)}
+.onb .done{display:none;text-align:center}.onb .done.on{display:block}
+.onb .done .ok{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--or),var(--or2));color:var(--ink);font-size:36px;font-weight:700}
+.onb .err{color:#b91c1c;font-size:15px;font-weight:500;display:none;margin:0}.onb .err.on{display:block}
+.onb .colors{display:grid;gap:10px}.onb .crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.onb .crow input[type=color]{width:56px;height:48px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.onb .crow input.hex{width:9.5em;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase}
+.onb .crow select{font:16px Kanit,Arial,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;background:#fff}
+.onb .fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.onb .fonts label{display:flex;flex-direction:row;align-items:flex-start;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;font-weight:400}
+.onb .fonts label:has(input:checked){border-color:var(--or);background:rgba(255,106,27,.06)}
+.onb .fonts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--or);flex:none}
+.onb .fonts span{display:grid;font-size:17px;color:var(--ink);line-height:1.25}.onb .fonts small{font-size:14px;color:var(--txt);margin-top:4px;font-family:inherit}
+.onb .hp{position:absolute;left:-9999px;width:1px;height:1px}
+@media(prefers-reduced-motion:reduce){.onb *{transition:none!important}}
+</style>
+</head>
+
+<body class="homepage-refresh">
+    <a class="skip-link" href="#main-content">Hopp til innhold</a>
+
+    <header class="header">
+        <div class="container nav-container">
+            <a href="/" class="logo" aria-label="tk-design">
+                <img class="tk-brand-svg" src="/img/logo/tk-design-logo.svg" alt="tk-design" width="350" height="94">
+            </a>
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="/" data-i18n="nav.home">Hjem</a></li>
+                    <li><a href="/?section=about" data-i18n="nav.about">Om oss</a></li>
+                    <li class="has-dropdown">
+                        <a href="/?section=services" data-i18n="nav.services">Tjenester <i class="fas fa-chevron-down nav-chevron"></i></a>
+                        <ul class="submenu">
+                            <li><a href="/webdesign" data-i18n="nav.sub_webdesign">Webdesign & Utvikling</a></li>
+                            <li><a href="/seo" data-i18n="nav.sub_seo">SEO-Grunnoppsett</a></li>
+                            <li><a href="/support-og-vedlikehold" data-i18n="nav.sub_support">Support & Drift</a></li>
+                            <li><a href="/nettside-sjekker" data-i18n="nav.sub_analyzer">Nettside-sjekker</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/#pricing" data-i18n="nav.pricing">Priser</a></li>
+                    <li><a href="/portefolje" data-i18n="nav.portfolio">Prosjekter</a></li>
+                    <li><a href="/#advantages" data-i18n="nav.advantages">Hvorfor oss</a></li>
+                    <li><a href="/blog" data-i18n="nav.blog">Aktuelt</a></li>
+                    <li><a href="/contact" data-i18n="nav.contact">Kontakt</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch-desktop">
+                <button onclick="switchLanguage('en')" class="lang-btn">EN</button>
+                <button onclick="switchLanguage('no')" class="lang-btn active">NO</button>
+            </div>
+            <button class="menu-trigger" aria-label="Åpne meny"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="/" data-i18n="nav.home">Hjem</a></li>
+                <li><a href="/?section=about" data-i18n="nav.about">Om oss</a></li>
+                <li>
+                    <div class="mobile-nav-has-sub">
+                        <a href="/?section=services" data-i18n="nav.services">Tjenester</a>
+                        <i class="fas fa-chevron-down mobile-sub-icon"></i>
+                    </div>
+                    <ul class="mobile-submenu">
+                        <li><a href="/webdesign" data-i18n="nav.sub_webdesign">Webdesign & Utvikling</a></li>
+                        <li><a href="/seo" data-i18n="nav.sub_seo">SEO-Grunnoppsett</a></li>
+                        <li><a href="/support-og-vedlikehold" data-i18n="nav.sub_support">Support & Drift</a></li>
+                        <li><a href="/nettside-sjekker" data-i18n="nav.sub_analyzer">Nettside-sjekker</a></li>
+                    </ul>
+                </li>
+                <li><a href="/#pricing" data-i18n="nav.pricing">Priser</a></li>
+                <li><a href="/portefolje" data-i18n="nav.portfolio">Prosjekter</a></li>
+                <li><a href="/#advantages" data-i18n="nav.advantages">Hvorfor oss</a></li>
+                <li><a href="/blog" data-i18n="nav.blog">Aktuelt</a></li>
+                <li><a href="/contact" data-i18n="nav.contact">Kontakt</a></li>
+            </ul>
+
+            <div class="mobile-menu-footer">
+                <div class="mobile-contact-info">
+                    <a href="mailto:thomas@tk-design.no">thomas@tk-design.no</a>
+                    <a href="tel:+4793094615">930 94 615</a>
+                </div>
+                <div class="mobile-social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61574614704737&amp;locale=nb_NO" target="_blank"
+                        rel="nofollow noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/tkdesign777" target="_blank"
+                        rel="nofollow noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main id="main-content">
+        <section class="subpage-hero-section">
+            <div class="container">
+                <div class="subpage-hero-inner">
+                    <div class="hero-eyebrow-badge" style="margin: 0 auto 16px auto;">
+                        <span class="hero-badge-dot"></span>
+                        <span>OPPSTART AV NETTSIDE</span>
+                    </div>
+                    <h1 class="subpage-title">Nå lager vi <span class="hero-title-highlight">nettsiden din</span></h1>
+                    <p class="subpage-lead" id="hei">Fyll inn det du har, så tar jeg meg av resten. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.</p>
+                    <div class="subpage-stat-pills">
+                        <div class="subpage-stat-pill"><i class="fas fa-list-check"></i><span>7 korte steg</span></div>
+                        <div class="subpage-stat-pill"><i class="fas fa-camera"></i><span>Mobilbilder holder fint</span></div>
+                        <div class="subpage-stat-pill"><i class="fas fa-user"></i><span>Thomas følger opp</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pb_120">
+            <div class="container onb">
+                <form class="card" id="f" novalidate>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="prog" aria-hidden="true"></div>
+  <p class="stepn" id="stepn" aria-live="polite"></p>
+
+  <fieldset class="on" data-t="Kontaktinfo">
+    <h2>Kontaktinfo</h2>
+    <p class="help">Det som skal stå på nettsiden, og hvor henvendelser skal sendes.</p>
+    <div class="r2"><label>Bedriftens navn<input type="text" name="bedrift" id="bedrift" autocomplete="organization" required></label><label>Org.nr <small>(valgfritt)</small><input type="text" name="orgnr" inputmode="numeric"></label></div>
+    <div class="r2"><label>Ditt navn<input type="text" name="navn" autocomplete="name" required></label><label>Din e-post<input type="email" name="epost" autocomplete="email" required></label></div>
+    <div class="r2"><label>Telefon på nettsiden<input type="tel" name="tlf" autocomplete="tel"></label><label>E-post på nettsiden<input type="email" name="epost_side"></label></div>
+    <label>Hvor skal meldinger fra kontaktskjemaet gå? <small>E-postadresse</small><input type="email" name="epost_skjema"></label>
+    <label>Adresse<input type="text" name="adresse" autocomplete="street-address"></label>
+    <label>Åpningstider <small>Ta gjerne med lunsj, ferie og andre unntak</small><textarea name="apningstider" rows="3" placeholder="Man–fre 08.00–16.00"></textarea></label>
+    <p class="err" id="e1">Fyll inn bedriftens navn, ditt navn og e-posten din, så jeg kan svare deg.</p>
+  </fieldset>
+
+  <fieldset data-t="Tjenester">
+    <h2>Hva gjør dere?</h2>
+    <label>Tjenester eller produkter <small>Én per linje, gjerne med en setning om hver</small><textarea name="tjenester" rows="6"></textarea></label>
+    <label>Hva vil du at besøkende skal gjøre på siden? <small>For eksempel ringe, sende skjema, bestille time</small><textarea name="mal" rows="3"></textarea></label>
+    <label>Samarbeidspartnere, avtaler eller godkjenninger som skal nevnes<textarea name="partnere" rows="3"></textarea></label>
+  </fieldset>
+
+  <fieldset data-t="Om bedriften">
+    <h2>Om bedriften</h2>
+    <label>Hvem er dere, og hvorfor skal kundene velge dere? <small>Skriv som du ville sagt det til en kunde</small><textarea name="om" rows="6"></textarea></label>
+    <div class="r2"><label>Hvor lenge har dere holdt på?<input type="text" name="erfaring"></label><label>Hvilke områder kommer kundene fra?<input type="text" name="omrade" placeholder="Mandal, Lindesnes"></label></div>
+    <label>Nettsider du liker <small>Lenker, og gjerne hva du liker ved dem</small><textarea name="inspirasjon" rows="3"></textarea></label>
+  </fieldset>
+
+  <fieldset data-t="Ansatte">
+    <h2>Ansatte <small style="font-weight:400;font-size:16px">(valgfritt)</small></h2>
+    <p class="help">Vil dere vise hvem som jobber der? Legg inn navn og rolle, og last opp bilder i neste steg.</p>
+    <div class="people" id="people"></div>
+    <button class="btn ghost small" type="button" id="addp">+ Legg til person</button>
+    <label class="chk"><input type="checkbox" name="ansatte_samtykke"> De som vises har sagt ja til å være med på nettsiden</label>
+  </fieldset>
+
+  <fieldset data-t="Bilder">
+    <h2>Bilder og logo</h2>
+    <p class="help">Bilder av lokalet, av dere som jobber og av ferdige jobber gjør mest for siden. Mobilbilder holder fint.</p>
+    <div class="lb">Logo<div class="drop"><input type="file" name="logo" accept="image/*,.svg,.pdf,.ai,.eps"><b>Velg fil eller dra den hit</b><span>SVG, PNG eller PDF</span></div><div class="files"></div></div>
+    <div class="lb">Bilder<div class="drop"><input type="file" name="bilder" accept="image/*" multiple><b>Velg bilder eller dra dem hit</b><span>Så mange du vil</span></div><div class="files"></div></div>
+    <div class="lb">Farger <small>Har dere faste farger, for eksempel fra logoen? Velg på fargehjulet eller skriv inn fargekoden. Opptil fire farger.</small>
+      <div class="colors" id="colors"></div>
+      <button class="btn ghost small" type="button" id="addc">+ Legg til farge</button></div>
+    <div class="lb" role="radiogroup" aria-label="Skrifttype">Skrifttype <small>Hvilken stil passer dere best?</small>
+      <div class="fonts">
+        <label><input type="radio" name="font_stil" value="Ingen preferanse" checked><span>Ingen preferanse<small>Thomas foreslår</small></span></label>
+        <label><input type="radio" name="font_stil" value="Moderne og ren"><span style="font-family:Helvetica,Arial,sans-serif">Moderne og ren<small>Aa Bb 123</small></span></label>
+        <label><input type="radio" name="font_stil" value="Klassisk"><span style="font-family:Georgia,'Times New Roman',serif">Klassisk<small>Aa Bb 123</small></span></label>
+        <label><input type="radio" name="font_stil" value="Kraftig og tydelig"><span style="font-family:'Arial Black',Impact,sans-serif;font-weight:900">Kraftig og tydelig<small>Aa Bb 123</small></span></label>
+        <label><input type="radio" name="font_stil" value="Personlig og håndskrevet"><span style="font-family:'Segoe Script','Brush Script MT','Snell Roundhand',cursive">Personlig<small>Aa Bb 123</small></span></label>
+      </div></div>
+    <label>Bruker dere en bestemt font? <small>For eksempel fra logoen eller trykksaker</small><input type="text" name="font_navn" placeholder="Navn på fonten, hvis dere vet"></label>
+    <label>Stil dere ønsker<input type="text" name="farger" placeholder="For eksempel mørk og rød, eller lys og enkel"></label>
+  </fieldset>
+
+  <fieldset data-t="Spørsmål">
+    <h2>Spørsmål kundene ofte stiller</h2>
+    <p class="help">Disse blir en egen del på siden, og hjelper også Google og AI-søk å forstå hva dere gjør.</p>
+    <label>Spørsmål og svar <small>Skriv spørsmålet på én linje og svaret under</small><textarea name="faq" rows="8"></textarea></label>
+  </fieldset>
+
+  <fieldset data-t="Tilganger">
+    <h2>Lenker og tilganger</h2>
+    <div class="r2"><label>Facebook<input type="url" name="facebook" placeholder="https://"></label><label>Instagram<input type="url" name="instagram" placeholder="https://"></label></div>
+    <label>Google-bedriftsprofil<input type="url" name="google" placeholder="https://"></label>
+    <div class="r2"><label>Domene<input type="text" name="domene" placeholder="bedriften.no"></label><label>Hvor er domenet registrert? <small>Hvis du vet</small><input type="text" name="domene_hos" placeholder="Domeneshop, One.com …"></label></div>
+    <label>Hvem skal kunne logge inn og endre tekst og bilder?<textarea name="admin" rows="2" placeholder="Navn og e-post"></textarea></label>
+    <p class="help">Ikke skriv passord her. Vi ordner tilganger sammen på en trygg måte.</p>
+    <label>Noe mer jeg bør vite?<textarea name="annet" rows="3"></textarea></label>
+    <label class="chk"><input type="checkbox" id="samtykke"> Jeg godkjenner at TK-design lagrer det jeg sender, for å lage og følge opp nettsiden. <a href="/privacy" target="_blank" rel="noopener">Personvern</a></label>
+    <p class="err" id="e2">Kryss av for at vi kan lagre opplysningene.</p>
+    <p class="err" id="e3" role="alert"></p>
+  </fieldset>
+
+  <div class="done" id="done">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2>Takk, nå har jeg det jeg trenger</h2>
+    <p>Jeg går gjennom det du har sendt, og tar kontakt hvis noe mangler. Du hører fra meg innen én arbeidsdag.</p>
+    <p style="font-size:15px">Thomas Knutsen, TK-design · 930 94 615</p>
+  </div>
+
+  <div class="nav" id="nav"><button class="btn ghost" type="button" id="back">Tilbake</button><button class="btn" type="button" id="next">Fortsett</button></div>
+</form>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer pt_120 pb_120" style="border-top: 1px solid var(--clr-border);">
+        <div class="container">
+            <div class="footer-cta">
+                <h2 data-i18n="footer.cta">La oss starte</h2>
+            </div>
+
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p style="font-size: 20px; color: var(--clr-base); margin-bottom: 20px;" data-i18n="footer.intro">
+                        Vi bygger din digitale identitet med skreddersydd webdesign, SEO og SoMe-strategi.
+                    </p>
+                    <a href="mailto:thomas@tk-design.no"
+                        style="font-size: 30px; text-decoration: underline; color: var(--clr-base);"
+                        data-i18n="contact.email_val">thomas@tk-design.no</a>
+                </div>
+
+                <div class="footer-links" style="grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                    <a href="https://www.facebook.com/profile.php?id=61574614704737&amp;locale=nb_NO"
+                        class="social-link" target="_blank" rel="nofollow noopener noreferrer">Facebook <i
+                            class="fas fa-arrow-right"></i></a>
+                    <a href="https://www.instagram.com/tkdesign777" class="social-link" target="_blank"
+                        rel="nofollow noopener noreferrer">Instagram <i class="fas fa-arrow-right"></i></a>
+                    <a href="https://www.linkedin.com/in/thomas-knutsen-a6aa2793/" class="social-link" target="_blank"
+                        rel="nofollow noopener noreferrer">LinkedIn <i class="fas fa-arrow-right"></i></a>
+
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center"
+                style="border-top: 1px solid var(--clr-border); padding-top: 30px;">
+                <p><span data-i18n="footer.copyright">Copyright © 2026</span> <a href="/"
+                        style="color: var(--clr-base);">tk-design</a> <span data-i18n="footer.rights">All rights
+                        reserved.</span></p>
+                <div class="flex gap-4">
+                    <a href="/accessibility" style="color: var(--clr-base);"
+                        data-i18n="footer.accessibility">Accessibility Statement</a>
+                    <a href="/privacy" style="color: var(--clr-base);" data-i18n="footer.privacy">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="translations.js?v=14"></script>
+    <script defer src="translations.js?v=14"></script>
+    <script defer src="script.js?v=4"></script>
+    <script>
+{
+  const f=document.getElementById('f'),fs=[...f.querySelectorAll('fieldset')],prog=f.querySelector('.prog'),stepn=document.getElementById('stepn');
+  const back=document.getElementById('back'),next=document.getElementById('next');let i=0,busy=false;
+  const uploadId=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
+  const files=[];const pending=new Set();
+  // Farger: fargehjul og fargekode holdes like
+  const colors=document.getElementById('colors'),addc=document.getElementById('addc'),ROLES=['Hovedfarge','Aksentfarge','Bakgrunn','Annen'];
+  const addColor=()=>{if(colors.children.length>=4)return;const n=colors.children.length,d=document.createElement('div');d.className='crow';
+    d.innerHTML=`<input type="color" value="#ff6a1b" aria-label="Velg farge ${n+1}"><input class="hex" type="text" value="#FF6A1B" maxlength="7" aria-label="Fargekode ${n+1}" inputmode="text" autocomplete="off"><select aria-label="Hva fargen brukes til">${ROLES.map((r,i)=>`<option${i===Math.min(n,3)?' selected':''}>${r}</option>`).join('')}</select><button class="btn ghost small" type="button">Fjern</button>`;
+    const [pick,hex,,rm]=d.querySelectorAll('input,input,select,button');const sel=d.querySelector('select');
+    pick.addEventListener('input',()=>{hex.value=pick.value.toUpperCase()});
+    hex.addEventListener('input',()=>{let v=hex.value.trim();if(v&&v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v))pick.value=v.toLowerCase()});
+    hex.addEventListener('blur',()=>{hex.value=pick.value.toUpperCase()});
+    d.querySelector('button').onclick=()=>{d.remove();addc.hidden=false};colors.appendChild(d);addc.hidden=colors.children.length>=4};
+  addc.addEventListener('click',addColor);
+  // Kundens navn fra lenken, for eksempel ?kunde=Mandal%20Bilskade
+  const k=(new URLSearchParams(location.search).get('kunde')||'').slice(0,200);
+  if(k){document.getElementById('bedrift').value=k;document.getElementById('hei').textContent=`Hei! Her fyller du inn det jeg trenger for å lage nettsiden til ${k}. Du kan hoppe over det du ikke har klart ennå. Det tar rundt 15 minutter.`}
+  prog.innerHTML=fs.map(()=>'<i></i>').join('');
+  const show=n=>{fs.forEach((x,j)=>x.classList.toggle('on',j===n));[...prog.children].forEach((x,j)=>x.classList.toggle('on',j<=n));
+    stepn.textContent=`Steg ${n+1} av ${fs.length}: ${fs[n].dataset.t}`;back.style.visibility=n?'visible':'hidden';next.textContent=n===fs.length-1?'Send inn':'Fortsett';i=n};
+  const ok1=()=>{const r=['bedrift','navn','epost'].every(n=>f.elements[n].value.trim())&&f.elements.epost.checkValidity();document.getElementById('e1').classList.toggle('on',!r);return r};
+  const e3=document.getElementById('e3');const err=t=>{e3.textContent=t;e3.classList.toggle('on',!!t)};
+  next.addEventListener('click',async()=>{if(busy)return;if(i===0&&!ok1())return;
+    if(i<fs.length-1){show(i+1);f.scrollIntoView({behavior:'smooth'});return}
+    const c=document.getElementById('samtykke').checked;document.getElementById('e2').classList.toggle('on',!c);if(!c)return;
+    busy=true;next.disabled=true;err('');
+    try{
+      if(pending.size){next.textContent='Laster opp bilder …';await Promise.allSettled([...pending])}
+      next.textContent='Sender …';
+      const data={uploadId,samtykke:true,website:f.elements.website.value,ansatte_samtykke:!!f.elements.ansatte_samtykke.checked,filer:files.filter(Boolean),font_stil:(f.querySelector('input[name=font_stil]:checked')||{}).value||'',fargevalg:[...colors.querySelectorAll('.crow')].map(r=>({hex:r.querySelector('input[type=color]').value,rolle:r.querySelector('select').value}))};
+      for(const el of f.elements){if(el.name&&['text','email','tel','url','textarea'].includes(el.type)&&!/^ansatt\d/.test(el.name)&&el.name!=='website')data[el.name]=el.value}
+      data.ansatte=[...document.querySelectorAll('.person')].map(p=>({navn:p.querySelector('[name$=_navn]').value,rolle:p.querySelector('[name$=_rolle]').value}));
+      const r=await fetch('/api/oppstart',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.success)throw new Error(j.error||'Noe gikk galt.');
+      fs.forEach(x=>x.classList.remove('on'));prog.style.display='none';stepn.style.display='none';document.getElementById('nav').style.display='none';document.getElementById('done').classList.add('on');f.scrollIntoView({behavior:'smooth'});
+    }catch(e){err(e.message+' Svarene dine er ikke borte, så du kan prøve igjen.');next.textContent='Send inn'}
+    finally{busy=false;next.disabled=false}
+  });
+  back.addEventListener('click',()=>i&&show(i-1));
+  // ansatte
+  const people=document.getElementById('people');let pn=0;
+  const addP=()=>{pn++;const d=document.createElement('div');d.className='person';d.innerHTML=`<label>Navn<input type="text" name="ansatt${pn}_navn"></label><label>Rolle<input type="text" name="ansatt${pn}_rolle"></label><button class="btn ghost small" type="button" aria-label="Fjern person">Fjern</button>`;d.querySelector('button').onclick=()=>d.remove();people.appendChild(d)};
+  addP();document.getElementById('addp').addEventListener('click',addP);
+  // Bilder gjøres mindre i nettleseren før opplasting
+  const shrink=file=>new Promise(res=>{if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<900000)return res(file);
+    const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=2000,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      c.toBlob(b=>res(b?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file),'image/jpeg',.85)};img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u});
+  const send=async(file,kind,tag)=>{const small=await shrink(file);if(small.size>8*1024*1024)throw new Error('større enn 8 MB');
+    const fd=new FormData();fd.append('uploadId',uploadId);fd.append('kind',kind);fd.append('file',small,small.name);
+    const r=await fetch('/api/oppstart/fil',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.error||'feilet');return j.file};
+  document.querySelectorAll('.drop').forEach(z=>{const inp=z.querySelector('input'),out=z.parentElement.querySelector('.files'),kind=inp.name==='logo'?'logo':'bilder';
+    const take=list=>{[...list].slice(0,40-files.length).forEach(file=>{const tag=document.createElement('span');tag.className='up';tag.textContent=file.name+' …';out.appendChild(tag);
+      const p=send(file,kind).then(x=>{files.push(x);tag.className='';tag.textContent=file.name+' ✓'}).catch(e=>{tag.className='bad';tag.textContent=file.name+': '+e.message}).finally(()=>pending.delete(p));pending.add(p)});inp.value=''};
+    inp.addEventListener('change',()=>take(inp.files));
+    ['dragenter','dragover'].forEach(e=>z.addEventListener(e,ev=>{ev.preventDefault();z.classList.add('over')}));['dragleave','drop'].forEach(e=>z.addEventListener(e,()=>z.classList.remove('over')));
+    z.addEventListener('drop',ev=>{ev.preventDefault();take(ev.dataTransfer.files)})});
+  show(0);
+}
+</script>
+</body>
+</html>
