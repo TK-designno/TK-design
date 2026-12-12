@@ -183,6 +183,7 @@ module.exports = function createFeature(context) {
       return async function readSiteDataWithFallback(
         documentId,
         fallbackReader,
+        { includeHidden = false } = {},
       ) {
         if (documentId === "posts") {
           const firestoreCollectionPosts = await readFirestorePostsCollection();
@@ -311,7 +312,10 @@ module.exports = function createFeature(context) {
               if (pSlug) existingSlugs.add(pSlug);
             }
           }
-          return combined;
+          // TK-design Hub takes a post off the site by marking its Firestore document «hidden» (js/hub-blog.js).
+          return includeHidden
+            ? combined
+            : combined.filter((p) => p && p.status !== "hidden");
         }
 
         if (siteDataCache.has(documentId)) {

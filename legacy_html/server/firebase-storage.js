@@ -413,6 +413,9 @@ module.exports = function createFeature(context) {
           summary,
           category,
           status: getVal(fields.status) || "published",
+          excerpt: getVal(fields.excerpt) || summary,
+          hub_id: getVal(fields.hub_id) || "",
+          updatedAt: getVal(fields.updatedAt) || "",
         };
       }.apply(this, args);
     },
@@ -426,7 +429,7 @@ module.exports = function createFeature(context) {
       } = context;
       return async function readFirestorePostsCollection() {
         try {
-          const url = `https://firestore.googleapis.com/v1/projects/tk-design-f43f6/databases/(default)/documents/posts`;
+          const url = `https://firestore.googleapis.com/v1/projects/tk-design-f43f6/databases/(default)/documents/posts?pageSize=300`;
           const fetch = await getFetch();
           let headers = {};
           if (hasFirebaseServerCredentials()) {

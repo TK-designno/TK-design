@@ -4349,6 +4349,14 @@ app.get(["/oppstart", "/oppstart/"], (req, res) => {
   res.sendFile(path.join(__dirname, "oppstart.html"));
 });
 
+// TK-design Hub reads and writes the blog (js/hub-blog.js). Only Hub has the key (HUB_BLOG_SECRET).
+require("./js/hub-blog").installHubBlogRoutes(app, {
+  readPosts: () =>
+    readSiteDataWithFallback("posts", readBlogPosts, { includeHidden: true }),
+  getAdminInstance,
+  hasFirebaseServerCredentials,
+});
+
 require("./js/marketing-agent").installMarketingAgentRoutes(app, {
   getAdminInstance,
   hasFirebaseServerCredentials,
