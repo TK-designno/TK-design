@@ -118,6 +118,46 @@
     outline-offset: 3px;
 }
 
+/* «Bruk den på nett»: samme høyde og form som butikkmerkene, men lys. */
+.store-web-btn {
+    height: 48px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px 0 12px;
+    background: #ffffff;
+    border: 1px solid #11263c;
+    color: #11263c;
+    font-family: var(--font-primary, 'Kanit', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.store-web-btn svg {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+}
+
+.store-web-btn span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.store-web-btn small {
+    font-size: 0.62rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.store-web-btn:hover {
+    color: #11263c;
+}
+
 .ios-pending-note {
     display: none;
     align-items: center;
@@ -350,6 +390,10 @@
     }
 
     .store-badge img {
+        height: 44px;
+    }
+
+    .store-web-btn {
         height: 44px;
     }
 }
