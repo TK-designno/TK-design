@@ -329,6 +329,7 @@ const PAGE_ROUTE_MAP = {
   "/speed-test": "speed-test/index.html",
   "/nettside-sjekker": "speed-test/index.html",
   "/portefolje": "portefolje.html",
+  "/app": "app.html",
   "/visittkort/": "visittkort/index.html",
 };
 const LEGACY_REDIRECT_MAP = {
@@ -386,6 +387,13 @@ const SEO_PAGE_DEFAULTS = {
       "Se utvalgte kundeprosjekter, webdesign og grafisk arbeid levert av TK-design.",
     keywords:
       "portefølje webdesign, nettside eksempler, kundereferanser tk-design",
+  },
+  "app.html": {
+    title: "Kundeappen – Følg prosjektet ditt",
+    description:
+      "Som kunde hos TK-design får du appen vår. Følg prosjektet, godkjenn innlegg, se statistikk og snakk med oss, rett fra telefonen.",
+    keywords:
+      "tk-design app, kundeportal, kundeapp nettside, følg prosjekt, godkjenne innlegg",
   },
   "service-details.html": {
     title: "Tjenester innen Webdesign, SEO og Drift",
@@ -1934,6 +1942,7 @@ app.get("/sitemap.xml", async (req, res) => {
       },
       { path: "/sosiale-medier", priority: "0.8", changefreq: "weekly" },
       { path: "/portefolje", priority: "0.9", changefreq: "weekly" },
+      { path: "/app", priority: "0.6", changefreq: "monthly" },
       { path: "/blog", priority: "0.9", changefreq: "weekly" },
       { path: "/ki-forordninger", priority: "0.7", changefreq: "monthly" },
       { path: "/nettside-sjekker", priority: "0.7", changefreq: "monthly" },

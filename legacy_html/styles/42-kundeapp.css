@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Kundeappen: seksjon på forsiden (#app) og egen side (/app)
+   Bruker samme uttrykk som bento- og hero-delene (hvite kort, oransje aksent).
+   Så lenge iPhone-appen venter på Apple, står .app-ios-pending på seksjonene:
+   da skjules App Store-merket og en kort «kommer snart»-linje vises i stedet.
+   Fjern klassen (index.html og app.html) når appen er godkjent.
+   ========================================================================== */
+
+.kundeapp-section {
+    background: linear-gradient(180deg, #ffffff 0%, #fff8f2 100%);
+    border-top: 1px solid var(--clr-border);
+    border-bottom: 1px solid var(--clr-border);
+    overflow: hidden;
+}
+
+.kundeapp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.kundeapp-copy .hero-eyebrow-badge {
+    margin: 0 0 16px 0;
+}
+
+.kundeapp-title {
+    font-family: var(--font-primary, 'Kanit', sans-serif);
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #11263c;
+    margin: 0 0 16px 0;
+}
+
+.kundeapp-lead {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--clr-common-text);
+    margin: 0 0 28px 0;
+    max-width: 540px;
+}
+
+.kundeapp-features {
+    list-style: none;
+    margin: 0 0 32px 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+}
+
+.kundeapp-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: #11263c;
+    font-weight: 500;
+}
+
+.kundeapp-features .kundeapp-feature-icon {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 106, 27, 0.1);
+    color: #ff6a1b;
+}
+
+.kundeapp-features .kundeapp-feature-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.kundeapp-features small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--clr-common-text);
+    margin-top: 2px;
+}
+
+/* Butikkmerker: samme høyde for begge, slik Apple og Google ber om. */
+.store-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px 0;
+}
+
+.store-badge {
+    display: inline-flex;
+    border-radius: 8px;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.store-badge img {
+    display: block;
+    height: 48px;
+    width: auto;
+}
+
+.store-badge:hover,
+.store-badge:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(18, 55, 92, 0.12);
+}
+
+.store-badge:focus-visible {
+    outline: 3px solid #ff6a1b;
+    outline-offset: 3px;
+}
+
+.ios-pending-note {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--clr-common-text);
+    margin: 0 0 14px 0;
+}
+
+.app-ios-pending .store-badge--ios {
+    display: none;
+}
+
+.app-ios-pending .ios-pending-note {
+    display: inline-flex;
+}
+
+.kundeapp-note {
+    font-size: 0.9rem;
+    color: var(--clr-common-text);
+    margin: 0 0 20px 0;
+    max-width: 520px;
+}
+
+.kundeapp-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--clr-base);
+}
+
+.kundeapp-more:hover {
+    color: #ff6a1b;
+}
+
+/* Telefoner: skjermbilder i en enkel ramme, to som overlapper. */
+.kundeapp-phones {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 560px;
+}
+
+.phone-frame {
+    position: relative;
+    width: 260px;
+    border-radius: 42px;
+    padding: 10px;
+    background: #11263c;
+    box-shadow: 0 30px 60px rgba(18, 55, 92, 0.18), 0 6px 18px rgba(18, 55, 92, 0.1);
+    flex: 0 0 auto;
+}
+
+.phone-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 33px;
+    background: #f5f6f8;
+}
+
+.kundeapp-phones .phone-frame--back {
+    transform: rotate(-5deg) translate(40px, -10px);
+    z-index: 1;
+}
+
+.kundeapp-phones .phone-frame--front {
+    transform: rotate(4deg) translate(-40px, 20px);
+    z-index: 2;
+}
+
+/* ---------- Egen side /app ---------- */
+
+.kundeapp-page .subpage-hero-section .store-badges,
+.kundeapp-page .subpage-hero-section .ios-pending-note {
+    justify-content: center;
+}
+
+.kundeapp-page .subpage-hero-section .store-badges {
+    margin-top: 28px;
+}
+
+.kundeapp-page .app-icon-hero {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    margin: 0 auto 20px auto;
+    display: block;
+    box-shadow: 0 10px 24px rgba(18, 55, 92, 0.12);
+}
+
+.kundeapp-screens {
+    display: grid;
+    gap: 96px;
+}
+
+.kundeapp-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+}
+
+.kundeapp-screen:nth-child(even) .kundeapp-screen-media {
+    order: 2;
+}
+
+.kundeapp-screen-media {
+    display: flex;
+    justify-content: center;
+}
+
+.kundeapp-screen-media .phone-frame {
+    width: 280px;
+}
+
+.kundeapp-screen-text .info-card-tag {
+    display: inline-flex;
+    margin-bottom: 10px;
+}
+
+.kundeapp-screen-text h2 {
+    font-family: var(--font-primary, 'Kanit', sans-serif);
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #11263c;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.01em;
+}
+
+.kundeapp-screen-text p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--clr-common-text);
+    margin: 0 0 14px 0;
+    max-width: 520px;
+}
+
+.kundeapp-faq {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+}
+
+.kundeapp-faq details {
+    background: #fff;
+    border: 1px solid rgba(18, 55, 92, 0.1);
+    border-radius: 16px;
+    padding: 18px 22px;
+}
+
+.kundeapp-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #11263c;
+    font-size: 1.05rem;
+    list-style-position: outside;
+}
+
+.kundeapp-faq details[open] summary {
+    margin-bottom: 8px;
+}
+
+.kundeapp-faq details p {
+    margin: 0;
+    color: var(--clr-common-text);
+    line-height: 1.65;
+}
+
+.kundeapp-cta {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.kundeapp-cta .store-badges,
+.kundeapp-cta .ios-pending-note {
+    justify-content: center;
+}
+
+@media (max-width: 991px) {
+    .kundeapp-grid,
+    .kundeapp-screen {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .kundeapp-screen:nth-child(even) .kundeapp-screen-media {
+        order: 0;
+    }
+
+    .kundeapp-phones {
+        min-height: 0;
+    }
+
+    .kundeapp-screens {
+        gap: 72px;
+    }
+}
+
+@media (max-width: 575px) {
+    .kundeapp-features {
+        grid-template-columns: 1fr;
+    }
+
+    .phone-frame {
+        width: 170px;
+        border-radius: 34px;
+        padding: 8px;
+    }
+
+    .phone-frame img {
+        border-radius: 27px;
+    }
+
+    .kundeapp-phones .phone-frame--back {
+        transform: rotate(-5deg) translate(20px, -6px);
+    }
+
+    .kundeapp-phones .phone-frame--front {
+        transform: rotate(4deg) translate(-20px, 14px);
+    }
+
+    .kundeapp-screen-media .phone-frame {
+        width: 240px;
+    }
+
+    .store-badge img {
+        height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .store-badge {
+        transition: none;
+    }
+}
