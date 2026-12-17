@@ -50,7 +50,6 @@
     <meta name="twitter:image" content="https://tk-design.no/img/logo/og-image.png">
 
     <!-- ===================== JSON-LD STRUKTURERTE DATA ===================== -->
-    <!-- operatingSystem: legg til «iOS» når App Store-versjonen er godkjent. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -76,8 +75,11 @@
           "@id": "https://tk-design.no/app#app",
           "name": "TK-design",
           "applicationCategory": "BusinessApplication",
-          "operatingSystem": "Android",
-          "installUrl": "https://play.google.com/store/apps/details?id=no.tkdesign.hub",
+          "operatingSystem": "iOS, Android",
+          "installUrl": [
+            "https://apps.apple.com/no/app/tk-design/id6842410081",
+            "https://play.google.com/store/apps/details?id=no.tkdesign.hub"
+          ],
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"},
           "publisher": {"@type": "Organization", "name": "TK-design", "url": "https://tk-design.no/"}
         },
@@ -127,7 +129,7 @@
 <script src="https://hub.tk-design.no/api/consent/tk-design-no.js"></script>
 <script type="module" src="/js/offline-consent.js?v=20261023-audit"></script>
 </head>
-<body id="kundeapp-page" class="homepage-refresh kundeapp-page app-ios-pending">
+<body id="kundeapp-page" class="homepage-refresh kundeapp-page">
     <a class="skip-link" href="#main-content">Hopp til innhold</a>
 
     <!-- =========================================
@@ -207,7 +209,7 @@
     </div>
 
     <main id="main-content">
-        <!-- Hero. app-ios-pending på <body> fjernes når Apple har godkjent iPhone-appen. -->
+        <!-- Hero -->
         <section class="subpage-hero-section">
             <div class="container">
                 <div class="subpage-hero-inner">
