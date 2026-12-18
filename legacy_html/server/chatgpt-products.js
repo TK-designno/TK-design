@@ -66,7 +66,7 @@ function buildItems(indexHtml) {
         if (!name || !amount) continue;
         const unit = priceBlock[2].includes('per innlegg') ? ' per innlegg' : '';
         const isRange = /[–-]/.test(priceBlock[1]);
-        const priceText = `${cfg.from && !isRange ? 'fra ' : ''}kr ${priceBlock[1].trim()}${unit} eks. mva.`;
+        const priceText = `${cfg.from && !isRange ? 'fra ' : ''}kr ${priceBlock[1].trim()}${unit} inkl. mva.`;
         items.push({ cfg, name, desc, amount, priceText, feats: features(section, `pricing.p${n}_f`) });
     }
 
@@ -78,7 +78,7 @@ function buildItems(indexHtml) {
             name: supportName,
             desc: i18n(indexHtml, 'pricing.support_main_desc'),
             amount: supportAmount,
-            priceText: `fra kr ${supportAmount.toLocaleString('nb-NO')} per måned eks. mva.`,
+            priceText: `fra kr ${supportAmount.toLocaleString('nb-NO')} per måned inkl. mva.`,
             feats: features(indexHtml, 'pricing.support_feat'),
         });
     }

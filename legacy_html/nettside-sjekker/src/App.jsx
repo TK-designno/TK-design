@@ -2249,7 +2249,7 @@ export default function App() {
                     <div style={{ fontSize: '30px', fontWeight: 800, color: '#ffffff', margin: '4px 0' }}>
                       Fra 1 000,-
                     </div>
-                    <span style={{ fontSize: '12px', color: '#cbd5e1' }}>kr / mnd (eks. mva)</span>
+                    <span style={{ fontSize: '12px', color: '#cbd5e1' }}>kr / mnd (inkl. mva)</span>
                   </div>
                 </div>
 
