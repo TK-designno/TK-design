@@ -116,8 +116,9 @@
 }
 
 .back-to-top-btn {
+    /* Left side: the chat bubble (Hub) sits bottom right. */
     position: fixed;
-    right: 22px;
+    left: 22px;
     bottom: 22px;
     z-index: 1200;
     display: inline-flex;
@@ -166,7 +167,7 @@
 
 @media (max-width: 768px) {
     .back-to-top-btn {
-        right: 16px;
+        left: 16px;
         bottom: 16px;
         width: 52px;
         height: 52px;
