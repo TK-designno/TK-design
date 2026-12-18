@@ -7,6 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const SITE = 'https://www.tk-design.no';
 const BRAND = 'TK-design';
@@ -106,13 +107,20 @@ function toJsonl(items) {
 }
 
 function register(app, rootDir) {
-    app.get('/chatgpt-products.jsonl', (req, res) => {
+    // OpenAI's hosted-URL importer requires gzip-compressed JSONL (.jsonl.gz);
+    // the plain .jsonl is kept for reading in a browser.
+    app.get(['/chatgpt-products.jsonl', '/chatgpt-products.jsonl.gz'], (req, res) => {
         try {
             const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
             const items = buildItems(html);
             if (!items.length) throw new Error('no packages found in index.html');
-            res.setHeader('Content-Type', 'application/jsonl; charset=utf-8');
             res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+            if (req.path.endsWith('.gz')) {
+                res.setHeader('Content-Type', 'application/gzip');
+                res.setHeader('Content-Disposition', 'inline; filename="chatgpt-products.jsonl.gz"');
+                return res.send(zlib.gzipSync(Buffer.from(toJsonl(items), 'utf8')));
+            }
+            res.setHeader('Content-Type', 'application/jsonl; charset=utf-8');
             res.send(toJsonl(items));
         } catch (err) {
             console.error('[chatgpt-products]', err.message);

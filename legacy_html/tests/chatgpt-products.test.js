@@ -26,3 +26,20 @@ test('feed has every package from the pricing section with valid fields', () => 
     }
     assert.deepEqual(items.map(i => i.price), ['7000.00 NOK', '12000.00 NOK', '20000.00 NOK', '250.00 NOK', '1000.00 NOK']);
 });
+
+test('feed is served gzip-compressed at .jsonl.gz', async () => {
+    const zlib = require('zlib');
+    const app = require('../server');
+    const server = app.listen(0);
+    await new Promise(resolve => server.once('listening', resolve));
+    try {
+        const res = await fetch(`http://127.0.0.1:${server.address().port}/chatgpt-products.jsonl.gz`);
+        assert.equal(res.status, 200);
+        assert.equal(res.headers.get('content-type'), 'application/gzip');
+        assert.equal(res.headers.get('content-encoding'), null);
+        const text = zlib.gunzipSync(Buffer.from(await res.arrayBuffer())).toString('utf8');
+        assert.equal(text.trim().split('\n').length, 5);
+    } finally {
+        server.close();
+    }
+});
