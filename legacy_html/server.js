@@ -4999,6 +4999,9 @@ app.get("/llms.txt", (req, res) => {
   res.sendFile(path.join(__dirname, "llms.txt"));
 });
 
+// ChatGPT product feed (OpenAI business profile, hosted URL)
+require("./server/chatgpt-products").register(app, __dirname);
+
 // PWA: Serve manifest and service worker with correct headers
 app.get("/manifest.json", (req, res) => {
   res.setHeader("Content-Type", "application/manifest+json");
