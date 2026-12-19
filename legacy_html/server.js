@@ -296,6 +296,7 @@ const {
 // Sikkerhet: Siden appen kjører bak en proxy (Vercel/Firebase), stol på proxyen
 // for å fange opp ekte IP-adresse via req.ip
 app.set('trust proxy', 1);
+app.use(require("./server/security-headers").securityHeaders);
 const PORT = process.env.PORT || 3000;
 const firebaseAccessTokenCache = new Map();
 const firebaseWebConfigCache = {
