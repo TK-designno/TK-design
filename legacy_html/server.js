@@ -25,6 +25,7 @@ const serverContext = Object.defineProperties(
     SOCIAL_PLATFORMS: { get: () => SOCIAL_PLATFORMS },
     UNSPLASH_QUERY_SYNONYMS: { get: () => UNSPLASH_QUERY_SYNONYMS },
     __dirname: { get: () => __dirname },
+    pageEdits: { get: () => pageEdits },
     buildAdminStorageObjectName: { get: () => buildAdminStorageObjectName },
     buildFallbackCommentId: { get: () => buildFallbackCommentId },
     buildFirebaseStorageDownloadUrl: {
@@ -319,6 +320,7 @@ const PAGE_ROUTE_MAP = {
   "/nettside-sjekker": "speed-test/index.html",
   "/portefolje": "portefolje.html",
   "/app": "app.html",
+  "/ki-forordninger": "ki-forordninger.html",
   "/visittkort/": "visittkort/index.html",
 };
 const LEGACY_REDIRECT_MAP = {
@@ -383,6 +385,12 @@ const SEO_PAGE_DEFAULTS = {
       "Som kunde hos TK-design får du appen vår. Følg prosjektet, godkjenn innlegg, se statistikk og snakk med oss, rett fra telefonen.",
     keywords:
       "tk-design app, kundeportal, kundeapp nettside, følg prosjekt, godkjenne innlegg",
+  },
+  "ki-forordninger.html": {
+    title: "KI-forordningen og norsk næringsliv",
+    description:
+      "En praktisk guide til KI-forordningen, ansvarlig teknologibruk og digital tillit for norske virksomheter.",
+    keywords: "ki-forordningen, ai act, kunstig intelligens, norske bedrifter",
   },
   "service-details.html": {
     title: "Tjenester innen Webdesign, SEO og Drift",
@@ -466,6 +474,19 @@ const SEO_PAGE_DEFAULTS = {
       "Thomas Knutsen, TK-design, digitalt visittkort, fullstack-utvikler, webutvikler",
   },
 };
+const pageEdits = require("./server/page-edits").createPageEdits({
+  root: __dirname,
+  readTranslations: () => readDashboardContent(),
+  services: SERVICE_DETAILS_CONTENT,
+  readSeo: async () => {
+    const { pages = {} } = normalizeSeoData(
+      await readSiteDataWithFallback("seo", readSeoData),
+    );
+    return (page) => pages[page.path] || pages[page.file] || {};
+  },
+  getDb: () =>
+    hasFirebaseServerCredentials() ? getAdminInstance().firestore() : null,
+});
 const PUBLIC_HOSTNAME_REGEX =
   /^(?=.{1,253}$)(?!-)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 
@@ -2034,9 +2055,10 @@ app.get(
   },
 );
 
-app.get("/translations.js", (req, res) => {
+app.get("/translations.js", async (req, res) => {
   try {
-    const content = readDashboardContent();
+    const { values } = await pageEdits.current();
+    const content = pageEdits.translationsWith(readDashboardContent(), values);
     res.type("application/javascript");
     res.setHeader("Cache-Control", CONTENT_CACHE);
     res.send(serializeDashboardContent(content));
@@ -2047,6 +2069,17 @@ app.get("/translations.js", (req, res) => {
       .type("application/javascript")
       .send("const translations = {};");
   }
+});
+
+// The service texts with the edits from Hub on top. Without edits the file is served as it is.
+app.get("/js/service-content.js", async (req, res, next) => {
+  const { values } = await pageEdits.current();
+  if (!Object.keys(values).some((key) => key.startsWith("s:"))) return next();
+  res.type("application/javascript");
+  res.setHeader("Cache-Control", CONTENT_CACHE);
+  res.send(
+    `const SERVICE_DETAILS_CONTENT = ${JSON.stringify(pageEdits.servicesWith(SERVICE_DETAILS_CONTENT, values))};\n`,
+  );
 });
 
 app.get("/data/posts.json", async (req, res) => {
@@ -4324,6 +4357,13 @@ require("./js/hub-blog").installHubBlogRoutes(app, {
   getAdminInstance,
   hasFirebaseServerCredentials,
 });
+
+// Texts and pictures on the pages, edited in Hub («Nettsider»). Same key as the blog.
+require("./server/page-edits").installPageEditRoutes(
+  app,
+  pageEdits,
+  hasFirebaseServerCredentials,
+);
 
 require("./js/marketing-agent").installMarketingAgentRoutes(app, {
   getAdminInstance,
