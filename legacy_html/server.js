@@ -32,12 +32,6 @@ const serverContext = Object.defineProperties(
     },
     buildPostHashtags: { get: () => buildPostHashtags },
     buildRelativePostUrl: { get: () => buildRelativePostUrl },
-    buildSingleSpeedTestReportEmailHtml: {
-      get: () => buildSingleSpeedTestReportEmailHtml,
-    },
-    buildSingleSpeedTestReportEmailText: {
-      get: () => buildSingleSpeedTestReportEmailText,
-    },
     buildSocialPlannerCaption: { get: () => buildSocialPlannerCaption },
     buildSocialPlannerCaptionMap: { get: () => buildSocialPlannerCaptionMap },
     buildSocialPlannerEntryPayload: {
@@ -48,9 +42,6 @@ const serverContext = Object.defineProperties(
     },
     buildSocialPlannerTargetAccountPayload: {
       get: () => buildSocialPlannerTargetAccountPayload,
-    },
-    buildSpeedTestReportEmailMarkup: {
-      get: () => buildSpeedTestReportEmailMarkup,
     },
     clampSpeedTestScore: { get: () => clampSpeedTestScore },
     createDefaultSocialPlannerData: {
@@ -78,7 +69,6 @@ const serverContext = Object.defineProperties(
     firebaseWebConfigCache: { get: () => firebaseWebConfigCache },
     firstDefinedValue: { get: () => firstDefinedValue },
     firstNonEmptyString: { get: () => firstNonEmptyString },
-    formatSpeedTestTimestamp: { get: () => formatSpeedTestTimestamp },
     fs: { get: () => fs },
     geminiModelListCache: { get: () => geminiModelListCache },
     genAI: { get: () => genAI },
@@ -108,8 +98,6 @@ const serverContext = Object.defineProperties(
     getSiteBaseUrl: { get: () => getSiteBaseUrl },
     getSocialPlannerFilePath: { get: () => getSocialPlannerFilePath },
     getSocialPlannerState: { get: () => getSocialPlannerState },
-    getSpeedTestEmailOpening: { get: () => getSpeedTestEmailOpening },
-    getSpeedTestEmailScoreMeta: { get: () => getSpeedTestEmailScoreMeta },
     getTranslationsFilePath: { get: () => getTranslationsFilePath },
     hasFirebaseServerCredentials: { get: () => hasFirebaseServerCredentials },
     inferMimeTypeFromFileName: { get: () => inferMimeTypeFromFileName },
@@ -692,7 +680,7 @@ app.get("/api/debug-env", (req, res) => {
       clientInitialized: !!analyticsClient,
       initError: analyticsInitError,
     },
-    resend: !!process.env.RESEND_API_KEY,
+    hubMail: String(process.env.HUB_INTAKE_SECRET || "").length >= 32,
     gemini: !!process.env.GEMINI_API_KEY,
     unsplash: !!String(process.env.UNSPLASH_ACCESS_KEY || "").trim(),
     social: {
@@ -934,36 +922,6 @@ function normalizeSpeedTestReportPayload() {
 
 function normalizeSpeedTestRecipientEmail() {
   return serverFeatures.normalizeSpeedTestRecipientEmail.apply(this, arguments);
-}
-
-function formatSpeedTestTimestamp() {
-  return serverFeatures.formatSpeedTestTimestamp.apply(this, arguments);
-}
-
-function getSpeedTestEmailScoreMeta() {
-  return serverFeatures.getSpeedTestEmailScoreMeta.apply(this, arguments);
-}
-
-function getSpeedTestEmailOpening() {
-  return serverFeatures.getSpeedTestEmailOpening.apply(this, arguments);
-}
-
-function buildSingleSpeedTestReportEmailHtml() {
-  return serverFeatures.buildSingleSpeedTestReportEmailHtml.apply(
-    this,
-    arguments,
-  );
-}
-
-function buildSingleSpeedTestReportEmailText() {
-  return serverFeatures.buildSingleSpeedTestReportEmailText.apply(
-    this,
-    arguments,
-  );
-}
-
-function buildSpeedTestReportEmailMarkup() {
-  return serverFeatures.buildSpeedTestReportEmailMarkup.apply(this, arguments);
 }
 
 function sendSpeedTestReportNotification() {

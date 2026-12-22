@@ -48,7 +48,7 @@ Alle funksjonene finner du i venstre sidebar når du oppretter/redigerer et blog
 Kontaktsiden bruker en backend-route i `server.js` som:
 
 - lagrer meldingen i en Firestore-collection i Firebase
-- sender e-postvarsel til `thomas@tk-design.no` via Resend når Resend er satt opp
+- sender e-postvarsel til `thomas@tk-design.no` via TK-design Hub (Gmail) når `HUB_INTAKE_SECRET` er satt
 
 Legg til disse verdiene i `.env`:
 
@@ -59,16 +59,14 @@ TK_FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-
 TK_FIREBASE_DATABASE_ID=(default)
 TK_FIREBASE_CONTACT_COLLECTION=contactMessages
 
-RESEND_API_KEY=din_resend_api_nokkel
-RESEND_FROM_EMAIL=TK-design <onboarding@resend.dev>
-CONTACT_TO_EMAIL=thomas@tk-design.no
+HUB_INTAKE_SECRET=samme_nokkel_som_i_hub_minst_32_tegn
 ```
 
 Merk:
 
 - `TK_FIREBASE_PROJECT_ID`, `TK_FIREBASE_CLIENT_EMAIL` og `TK_FIREBASE_PRIVATE_KEY` må komme fra en Firebase/Google Cloud service account med tilgang til Firestore.
 - `TK_FIREBASE_DATABASE_ID` og `TK_FIREBASE_CONTACT_COLLECTION` er valgfrie. Hvis de ikke er satt, brukes `(default)` og `contactMessages`.
-- `RESEND_API_KEY` må være satt for at e-postvarsel faktisk skal bli sendt.
+- `HUB_INTAKE_SECRET` må være satt, med samme verdi som i Hub, for at e-post skal bli sendt. Hub sender til `thomas@tk-design.no`.
 - Du trenger ikke kjøre SQL for kontaktskjemaet når du bruker Firestore, men du må ha aktivert Firestore i Firebase-prosjektet ditt.
 - Hvis nettsiden er deployet (for eksempel på Vercel), må variablene også settes i deploy-miljøet. Lokal `.env` alene påvirker ikke produksjon.
 
