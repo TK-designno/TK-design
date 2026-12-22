@@ -91,3 +91,29 @@ test('the site itself: closed without the key, and the preview is not indexed', 
     assert.match(await (await fetch(base + '/ki-forordninger')).text(), /<title>KI-forordningen og norsk næringsliv \| TK-design<\/title>/);
   } finally { await new Promise(r => server.close(r)); }
 });
+
+test('texts written only in the HTML can be edited, and the product feed follows the prices', async () => {
+  const { fields } = catalog({ root, translations, services });
+  assert.equal(fields['c:home.price-1'].value, '7 000');
+  assert.equal(fields['c:app.prosjektet-ditt-i-lomma'].value, 'Prosjektet ditt, <span class="hero-title-highlight">i lomma</span>');
+  assert.ok(Object.keys(fields).filter(k => k.startsWith('c:app.')).length > 25);
+  // The HTML is cut at the first closing tag, so a marked element must not hold another of its own kind.
+  for (const f of new Set(PAGES.map(p => p.file))) {
+    const html = fs.readFileSync(path.join(root, f), 'utf8');
+    for (const m of html.matchAll(/<([a-z0-9]+)\b[^>]*data-hub-copy="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)) assert.ok(!new RegExp('<' + m[1] + '\\b').test(m[3]), f + ' ' + m[2]);
+    const ids = [...html.matchAll(/data-hub-copy="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(ids).size, ids.length, f);
+  }
+  const edits = make(fakeDb({ revision: 3, values: { 'c:home.price-1': '8 000', 'c:app.hva-koster-den': 'Pris & vilkår' } }));
+  await edits.list();
+  const { values } = await edits.current();
+  assert.match(edits.apply(fs.readFileSync(path.join(root, 'app.html'), 'utf8'), { values, revision: 3 }, { file: 'app.html' }), />Pris &amp; vilkår<\/summary>/);
+  const { buildItems } = require('../server/chatgpt-products');
+  const feed = JSON.stringify(buildItems(await edits.readable(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))));
+  assert.match(feed, /8000/); assert.doesNotMatch(feed, /"7000/);
+});
+
+test('every page that can be edited is part of the Vercel function', () => {
+  const files = JSON.parse(fs.readFileSync(path.join(root, '../vercel.json'), 'utf8')).builds[0].config.includeFiles;
+  for (const p of PAGES) assert.ok(files.includes('legacy_html/' + p.file), p.file);
+});

@@ -4999,7 +4999,11 @@ app.get("/llms.txt", (req, res) => {
 });
 
 // ChatGPT product feed (OpenAI business profile, hosted URL)
-require("./server/chatgpt-products").register(app, __dirname);
+require("./server/chatgpt-products").register(
+  app,
+  __dirname,
+  pageEdits.readable,
+);
 
 // PWA: Serve manifest and service worker with correct headers
 app.get("/manifest.json", (req, res) => {

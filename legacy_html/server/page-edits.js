@@ -51,6 +51,11 @@ const setAttr = (tag, name, value) => new RegExp('\\s' + name + '="').test(tag)
   ? tag.replace(new RegExp('(\\s' + name + '=")[^"]*(")'), (_, a, b) => a + escapeAttr(value) + b)
   : tag.replace(/\s*\/?>$/, end => ' ' + name + '="' + escapeAttr(value) + '"' + end);
 
+/** Texts that are only written in the HTML (no translation): <tag data-hub-copy="id">…</tag>. The tag never holds another of its own kind. */
+const COPY = /(<([a-z][a-z0-9]*)\b[^>]*\bdata-hub-copy="([\w.-]+)"[^>]*>)([\s\S]*?)(<\/\2>)/gi;
+const copyText = html => html.replace(/&nbsp;/g, '\u00a0').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/[ \t\r\n]+/g, ' ').trim();
+const copyHtml = value => value.replace(/&/g, '&amp;');
+
 /** Every field that can be edited, per page, with the original value from the code. */
 function catalog({ root, translations, services, seo = () => ({}) }) {
   const fields = {}, pages = [];
@@ -60,6 +65,7 @@ function catalog({ root, translations, services, seo = () => ({}) }) {
     const add = (key, field) => { if (!fields[key]) fields[key] = { ...field, pages: [] }; if (!fields[key].pages.includes(page.path)) fields[key].pages.push(page.path); if (!keys.includes(key)) keys.push(key); };
     // The menu and the footer are on every page: `pages` on the field tells Hub that a text is shared.
     let section = '', inService = false;
+    const copies = Object.fromEntries([...html.matchAll(COPY)].map(m => [m[3], copyText(m[4])]));
     for (const m of html.matchAll(/<([a-z][a-z0-9]*)\b[^>]*>/gi)) {
       const tag = m[0];
       const id = attr(tag, 'data-hub-section');
@@ -82,6 +88,8 @@ function catalog({ root, translations, services, seo = () => ({}) }) {
         const value = at(translations[lang], i18n);
         if (typeof value === 'string' && value) add(`t:${lang}:${i18n}`, { type: 'text', ...(placeholder ? { plain: true } : {}), lang, section, value });
       }
+      const copy = attr(tag, 'data-hub-copy');
+      if (copies[copy]) add(`c:${copy}`, { type: 'text', section, value: copies[copy] });
       const img = attr(tag, 'data-hub-img');
       if (img) {
         add(`i:${img}:src`, { type: 'src', section, value: decode(attr(tag, 'src')) });
@@ -91,7 +99,7 @@ function catalog({ root, translations, services, seo = () => ({}) }) {
     const meta = seo(page) || {};
     add(`g:${page.path}:title`, { type: 'title', section: 'Google', value: meta.title || '' });
     add(`g:${page.path}:description`, { type: 'description', section: 'Google', value: meta.description || '' });
-    pages.push({ path: page.path, title: page.title, keys, sections });
+    pages.push({ path: page.path, title: page.title, file: page.file, keys, sections });
   }
   return { pages, fields };
 }
@@ -156,9 +164,19 @@ function createPageEdits({ root, readTranslations, services, readSeo, getDb, now
   const translationsWith = (base, values) => overlay(base, values, 't:');
   const servicesWith = (base, values) => overlay(base, values, 's:');
 
-  /** Pictures, hidden sections and cache-busting on the finished HTML. */
+  const applyCopies = (html, values) => !Object.keys(values).some(k => k.startsWith('c:')) ? html
+    : html.replace(COPY, (all, open, _tag, id, _old, close) => { const v = values[`c:${id}`]; return v === undefined ? all : open + copyHtml(v) + close; });
+  /** The Norwegian page as it reads now, from the raw file: for the product feed, which must have the same prices as the page. */
+  async function readable(html) {
+    const { values } = await current();
+    const out = applyCopies(html, values);
+    return !Object.keys(values).some(k => k.startsWith('t:no:')) ? out
+      : out.replace(/(<([a-z][a-z0-9]*)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/gi, (all, open, _tag, key, _old, close) => { const v = values[`t:no:${key}`]; return v === undefined ? all : open + copyHtml(v) + close; });
+  }
+
+  /** Texts, pictures, hidden sections and cache-busting on the finished HTML. */
   function apply(html, { values, revision }, { file, edit, lang }) {
-    let out = html;
+    let out = applyCopies(html, values);
     if (Object.keys(values).some(k => k.startsWith('i:'))) {
       out = out.replace(/<img\b[^>]*\bdata-hub-img="([^"]+)"[^>]*>/g, (tag, key) => {
         const src = values[`i:${key}:src`], alt = values[`i:${key}:alt`];
@@ -186,7 +204,7 @@ function createPageEdits({ root, readTranslations, services, readSeo, getDb, now
 
   const buildCatalog = async () => catalog({ root, translations: readTranslations(), services, seo: await readSeo() });
   return {
-    current, translationsWith, servicesWith, apply,
+    current, translationsWith, servicesWith, apply, readable,
     async list() {
       await read();
       const { pages, fields } = await buildCatalog();
