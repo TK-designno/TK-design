@@ -168,9 +168,9 @@
 
                         <!-- Consultation Quick Card -->
                         <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(18, 55, 92, 0.08);">
-                            <h4 style="font-size: 1rem; font-weight: 800; color: #11263c; margin: 0 0 8px 0;">Trenger du råd?</h4>
-                            <p style="font-size: 0.88rem; color: #64748b; margin: 0 0 16px 0;">Vi hjelper deg å velge riktig løsning for din bedrifts mål.</p>
-                            <a href="/contact" class="hero-btn-primary" style="display: block; text-align: center; font-size: 0.88rem; padding: 10px 16px;">Få uforpliktende tilbud</a>
+                            <h4 data-hub-copy="service.trenger-du-rad" style="font-size: 1rem; font-weight: 800; color: #11263c; margin: 0 0 8px 0;">Trenger du råd?</h4>
+                            <p data-hub-copy="service.vi-hjelper-deg-a-velge" style="font-size: 0.88rem; color: #64748b; margin: 0 0 16px 0;">Vi hjelper deg å velge riktig løsning for din bedrifts mål.</p>
+                            <a data-hub-copy="service.fa-uforpliktende-tilbud" href="/contact" class="hero-btn-primary" style="display: block; text-align: center; font-size: 0.88rem; padding: 10px 16px;">Få uforpliktende tilbud</a>
                         </div>
                     </aside>
 
@@ -190,8 +190,8 @@
                         <section id="accountingCases" hidden>
                             <h2 id="accountingCasesTitle">Se nettsider vi har laget for regnskapsbyråer</h2>
                             <div class="deliverables-grid">
-                                <a href="/project-details?project=kudos"><img src="/img/project/real_kudos_desktop.jpg" alt="Kudos Regnskap AS" loading="lazy" width="640" height="400" style="width:100%;height:auto;border-radius:12px;"><h3>Kudos Regnskap AS</h3></a>
-                                <a href="/project-details?project=mandal"><img src="/img/project/real_mandal_desktop.jpg" alt="Mandal Regnskapskontor" loading="lazy" width="640" height="400" style="width:100%;height:auto;border-radius:12px;"><h3>Mandal Regnskapskontor</h3></a>
+                                <a href="/project-details?project=kudos"><img data-hub-img="project.kudos" src="/img/project/real_kudos_desktop.jpg" alt="Kudos Regnskap AS" loading="lazy" width="640" height="400" style="width:100%;height:auto;border-radius:12px;"><h3>Kudos Regnskap AS</h3></a>
+                                <a href="/project-details?project=mandal"><img data-hub-img="project.mandal" src="/img/project/real_mandal_desktop.jpg" alt="Mandal Regnskapskontor" loading="lazy" width="640" height="400" style="width:100%;height:auto;border-radius:12px;"><h3>Mandal Regnskapskontor</h3></a>
                             </div>
                         </section>
 
@@ -284,7 +284,7 @@
     </footer>
 
     <script src="translations.js?v=14"></script>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 
     <script src="/js/service-content.js?v=2"></script>
     <script>
@@ -349,11 +349,21 @@
                 const el = document.getElementById(id);
                 if (el && value) el.textContent = value;
             };
+            // Which text each element shows, for the page editor in Hub.
+            const mark = (el, field) => { if (el) el.dataset.hubText = `${serviceKey}.${field}`; };
+            Object.entries({
+                bannerTitle: "bannerTitle", bannerSummary: "summary", tag: "tag", title: "title", lead: "lead", body: "body",
+                feature1Title: "features.0.title", feature1Desc: "features.0.desc", feature2Title: "features.1.title", feature2Desc: "features.1.desc",
+                feature3Title: "features.2.title", feature3Desc: "features.2.desc", deliverablesTitle: "deliverablesTitle",
+                priceHighlight: "priceTag", primaryCtaText: "ctaText"
+            }).forEach(([name, field]) => mark(document.getElementById(ids[name]), field));
+            mark(document.getElementById("accountingCasesTitle"), "casesTitle");
 
             const bannerTitleEl = document.getElementById(ids.bannerTitle);
             if (bannerTitleEl && data.bannerTitle) {
                 bannerTitleEl.textContent = data.bannerTitle;
-                if (serviceKey === 'regnskap') {
+                // The original heading has two orange words. A heading changed in Hub is shown as it is written.
+                if (serviceKey === 'regnskap' && data.bannerTitle === (lang === 'en' ? 'Websites for accounting firms' : 'Nettsider for regnskapsbyråer')) {
                     const accent = document.createElement('span');
                     accent.className = 'hero-title-highlight';
                     accent.textContent = lang === 'en' ? 'accounting firms' : 'regnskapsbyråer';
@@ -362,7 +372,7 @@
             }
             setText(ids.bannerSummary, data.summary);
             const pills = document.querySelectorAll(".subpage-stat-pill span");
-            (data.spotlightList || []).slice(0, 3).forEach((text, index) => { if (pills[index]) pills[index].textContent = text; });
+            (data.spotlightList || []).slice(0, 3).forEach((text, index) => { if (pills[index]) { pills[index].textContent = text; mark(pills[index], `spotlightList.${index}`); } });
             setText(ids.breadcrumb, data.bannerTitle);
             setText(ids.spotlightTitle, data.spotlightTitle);
             setText(ids.spotlightText, data.spotlightText);
@@ -404,12 +414,12 @@
 
             const deliverablesGrid = document.getElementById(ids.deliverablesGrid);
             if (deliverablesGrid && data.deliverables) {
-                deliverablesGrid.innerHTML = data.deliverables.map((item) => `
+                deliverablesGrid.innerHTML = data.deliverables.map((item, index) => `
                     <div class="deliverable-item">
                         <i class="fas fa-check-circle" style="color: #ff6a1b;"></i>
                         <div>
-                            <strong style="color: #11263c; font-size: 0.95rem;">${typeof item === 'string' ? item : item.title}</strong>
-                            ${typeof item === 'object' && item.desc ? `<p style="font-size: 0.85rem; color: #64748b; margin: 2px 0 0 0;">${item.desc}</p>` : ''}
+                            <strong style="color: #11263c; font-size: 0.95rem;" data-hub-text="${serviceKey}.deliverables.${index}.title">${typeof item === 'string' ? item : item.title}</strong>
+                            ${typeof item === 'object' && item.desc ? `<p style="font-size: 0.85rem; color: #64748b; margin: 2px 0 0 0;" data-hub-text="${serviceKey}.deliverables.${index}.desc">${item.desc}</p>` : ''}
                         </div>
                     </div>
                 `).join("");

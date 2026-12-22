@@ -293,6 +293,8 @@ module.exports = function createFeature(context) {
         __dirname,
         readHtmlTemplate,
         readDashboardContent,
+        pageEdits,
+        SERVICE_DETAILS_CONTENT,
         renderServiceContent,
         parsePostDateTimestamp,
         normalizeStoredBlogPostLink,
@@ -311,6 +313,15 @@ module.exports = function createFeature(context) {
         const cookies = req.headers.cookie || "";
         const langMatch = cookies.match(/site_lang=(en|no)/);
         if (langMatch) lang = langMatch[1];
+        // ?hub-edit=1 is the preview inside Hub's page editor. It shows the public page, with a small script that
+        // only listens to Hub (frame-ancestors lets no other site frame it). Nothing can be saved from here.
+        const hubEdit = req.query["hub-edit"] === "1";
+        if (hubEdit) {
+          lang = req.query["hub-lang"] === "en" ? "en" : "no";
+          res.setHeader("Cache-Control", "no-store");
+          res.setHeader("X-Robots-Tag", "noindex");
+        }
+        const editsPromise = pageEdits.current();
 
         let seoData = { global: {}, pages: {} };
         try {
@@ -319,6 +330,7 @@ module.exports = function createFeature(context) {
           );
         } catch (e) {}
 
+        const edits = await editsPromise;
         const globalSeo = seoData.global || {};
         let title = "";
         let description = "";
@@ -406,8 +418,11 @@ module.exports = function createFeature(context) {
         if (!title) {
           const pageSeo =
             seoData.pages[req.path] || seoData.pages[reqFile] || {};
-          title = pageSeo.title || "";
-          description = pageSeo.description || "";
+          title = edits.values[`g:${req.path}:title`] || pageSeo.title || "";
+          description =
+            edits.values[`g:${req.path}:description`] ||
+            pageSeo.description ||
+            "";
           const projectKey =
             reqFile === "project-details.html"
               ? String(req.query.project || "").toLowerCase()
@@ -440,7 +455,10 @@ module.exports = function createFeature(context) {
 
           let translatedHtml = html;
           try {
-            const translations = readDashboardContent();
+            const translations = pageEdits.translationsWith(
+              readDashboardContent(),
+              edits.values,
+            );
             const langData = translations[lang];
 
             if (langData) {
@@ -473,6 +491,7 @@ module.exports = function createFeature(context) {
               translatedHtml,
               req.path,
               lang,
+              pageEdits.servicesWith(SERVICE_DETAILS_CONTENT, edits.values),
             );
 
           // SSR: blog post title, lead and body so crawlers and AI tools see the article without JavaScript
@@ -740,7 +759,13 @@ module.exports = function createFeature(context) {
             );
           }
 
-          res.send(injectedHtml);
+          res.send(
+            pageEdits.apply(injectedHtml, edits, {
+              file: reqFile,
+              edit: hubEdit,
+              lang,
+            }),
+          );
         } catch (err) {
           console.error("Error serving template:", err);
           res.status(404).send("Page not found");

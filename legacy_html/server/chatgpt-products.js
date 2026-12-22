@@ -3,7 +3,7 @@
 // Product feed for ChatGPT (OpenAI business profile → «Use a hosted URL»).
 // Spec: https://developers.openai.com/commerce/specs/file-upload/products
 // The packages and prices are read from the «Våre pakker og priser» section
-// in index.html on every request, so the feed always matches the website.
+// in index.html (with what is published from Hub) on every request, so the feed always matches the website.
 
 const fs = require('fs');
 const path = require('path');
@@ -61,7 +61,7 @@ function buildItems(indexHtml) {
         const name = i18n(section, `pricing.p${n}_name`);
         const desc = i18n(section, `pricing.p${n}_desc`);
         const priceBlock = (section.split(`data-i18n="pricing.p${n}_name"`)[1] || '')
-            .match(/<span class="price">([^<]+)<\/span>[\s\S]*?<span class="vat">([^<]+)<\/span>/);
+            .match(/<span class="price"[^>]*>([^<]+)<\/span>[\s\S]*?<span class="vat">([^<]+)<\/span>/);
         const amount = priceBlock && lowestAmount(priceBlock[1]);
         if (!name || !amount) continue;
         const unit = priceBlock[2].includes('per innlegg') ? ' per innlegg' : '';
@@ -106,12 +106,13 @@ function toJsonl(items) {
     return items.map(item => JSON.stringify(item)).join('\n') + '\n';
 }
 
-function register(app, rootDir) {
+// `asShown` gives the page with the texts and prices that are published from Hub (page-edits.js).
+function register(app, rootDir, asShown = html => html) {
     // OpenAI's hosted-URL importer requires gzip-compressed JSONL (.jsonl.gz);
     // the plain .jsonl is kept for reading in a browser.
-    app.get(['/chatgpt-products.jsonl', '/chatgpt-products.jsonl.gz'], (req, res) => {
+    app.get(['/chatgpt-products.jsonl', '/chatgpt-products.jsonl.gz'], async (req, res) => {
         try {
-            const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+            const html = await asShown(fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8'));
             const items = buildItems(html);
             if (!items.length) throw new Error('no packages found in index.html');
             res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');

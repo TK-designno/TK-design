@@ -371,7 +371,8 @@ function getCookie(name) {
 
 // Default to Norwegian as requested by user ("Oversett hele siden til norsk")
 // priority: cookie -> localStorage -> default 'no'
-let currentLang = getCookie('site_lang') || localStorage.getItem('site_lang') || 'no';
+// Hub's page editor shows one language at a time without changing the visitor's own choice.
+let currentLang = window.__HUB_EDIT_LANG__ || getCookie('site_lang') || localStorage.getItem('site_lang') || 'no';
 
 function initLanguage() {
     // Apply key translations

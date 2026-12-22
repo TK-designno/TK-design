@@ -805,11 +805,16 @@ module.exports = function createFeature(context) {
     renderServiceContent(...args) {
       const { SERVICE_ROUTE_KEYS, SERVICE_DETAILS_CONTENT, escapeHtml } =
         context;
-      return function renderServiceContent(html, requestPath, lang) {
+      return function renderServiceContent(
+        html,
+        requestPath,
+        lang,
+        services = SERVICE_DETAILS_CONTENT,
+      ) {
         const key = SERVICE_ROUTE_KEYS[requestPath] || "web_dev";
         const data =
-          SERVICE_DETAILS_CONTENT[lang]?.[key] ||
-          SERVICE_DETAILS_CONTENT.no[key];
+          services[lang]?.[key] ||
+          services.no[key];
         const values = {
           serviceBannerTitle: data.bannerTitle,
           serviceBannerSummary: data.summary,
