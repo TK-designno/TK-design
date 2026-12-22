@@ -6,7 +6,7 @@ Module._load = function (name, ...args) {
     return originalLoad.call(this, name, ...args);
 };
 for (const key of Object.keys(process.env)) {
-    if (/^(TK_FIREBASE_|FIREBASE_|GOOGLE_|GCLOUD_|GCP_|ADMIN_SECRET$|TK_ADMIN_SECRET$|SOCIAL_|FB_|RESEND_)/.test(key)) {
+    if (/^(TK_FIREBASE_|FIREBASE_|GOOGLE_|GCLOUD_|GCP_|ADMIN_SECRET$|TK_ADMIN_SECRET$|SOCIAL_|FB_|HUB_)/.test(key)) {
         delete process.env[key];
     }
 }
