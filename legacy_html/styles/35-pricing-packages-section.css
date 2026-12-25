@@ -15,7 +15,7 @@
 
 .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 32px;
     align-items: stretch;
     margin-top: 50px;
@@ -97,8 +97,9 @@
 
 .pricing-amount {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px;
+    gap: 0 4px;
     padding-bottom: 24px;
     margin-bottom: 24px;
     border-bottom: 1px solid #f1f5f9;
@@ -115,6 +116,7 @@
     font-weight: 900;
     color: var(--clr-common-heading, #0f172a);
     letter-spacing: -0.03em;
+    white-space: nowrap;
 }
 
 .pricing-amount .vat {
@@ -224,5 +226,12 @@
     font-size: 0.78rem;
     color: #94a3b8;
     font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .pricing-header .pricing-card-desc {
+        margin-bottom: 16px;
+        min-height: 0;
+    }
 }
 

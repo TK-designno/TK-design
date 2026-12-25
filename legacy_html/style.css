@@ -9262,12 +9262,36 @@ body#home.homepage-refresh footer .container {
         border-radius: 16px;
     }
 
+    /* Same layout on every card: number and arrow on top, text in full width below.
+       With flex-wrap the layout changed with the length of the longest word. */
     body#home.homepage-refresh .service-item {
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "id arrow"
+            "content content";
+        align-items: center;
+        gap: 16px;
+    }
+
+    body#home.homepage-refresh .service-id {
+        grid-area: id;
+    }
+
+    body#home.homepage-refresh .service-content {
+        grid-area: content;
+        min-width: 0;
+        overflow-wrap: break-word;
     }
 
     body#home.homepage-refresh .service-arrow {
+        grid-area: arrow;
         margin-left: 0;
+    }
+
+    /* The hover shift pushes the title out of line with the text below it. */
+    body#home.homepage-refresh .service-item:hover .service-content h3 {
+        transform: none;
     }
 
     body#home.homepage-refresh .process-grid {
@@ -9276,6 +9300,14 @@ body#home.homepage-refresh footer .container {
 
     body#home.homepage-refresh #speed-test-cta .container > .flex {
         border-radius: 16px;
+    }
+}
+
+/* Keeps «Søkemotoroptimalisering» on one line on the narrowest phones. */
+@media (max-width: 350px) {
+    body#home.homepage-refresh .service-content h3,
+    body#home.homepage-refresh .service-content h3 a {
+        font-size: 1.05rem !important;
     }
 }
 
@@ -10226,8 +10258,9 @@ body#home.homepage-refresh .hero-showcase-base {
 .pricing-price-box {
     margin: 24px 0;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px;
+    gap: 4px 6px;
 }
 .pricing-price-value {
     font-size: 2.5rem;
@@ -10264,6 +10297,7 @@ body#home.homepage-refresh .hero-showcase-base {
 }
 .pricing-features-list li i {
     width: 18px;
+    flex-shrink: 0;
 }
 .pricing-features-list li i.fa-check-circle {
     color: #ff6a1b;
@@ -10364,7 +10398,7 @@ body#home.homepage-refresh .hero-showcase-base {
 
 .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 32px;
     align-items: stretch;
     margin-top: 50px;
@@ -10446,8 +10480,9 @@ body#home.homepage-refresh .hero-showcase-base {
 
 .pricing-amount {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px;
+    gap: 0 4px;
     padding-bottom: 24px;
     margin-bottom: 24px;
     border-bottom: 1px solid #f1f5f9;
@@ -10464,6 +10499,7 @@ body#home.homepage-refresh .hero-showcase-base {
     font-weight: 900;
     color: var(--clr-common-heading, #0f172a);
     letter-spacing: -0.03em;
+    white-space: nowrap;
 }
 
 .pricing-amount .vat {
@@ -10573,6 +10609,13 @@ body#home.homepage-refresh .hero-showcase-base {
     font-size: 0.78rem;
     color: #94a3b8;
     font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .pricing-header .pricing-card-desc {
+        margin-bottom: 16px;
+        min-height: 0;
+    }
 }
 
 /* =========================================
