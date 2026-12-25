@@ -673,6 +673,22 @@ body.homepage-refresh.speed-test-page .st-preview-score-label {
   text-transform: uppercase;
 }
 
+/* «Tilgjengelighet» must fit on one line in the narrow phone tiles. */
+@media (max-width: 480px) {
+  body.homepage-refresh.speed-test-page .st-preview-score-label {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+@media (max-width: 350px) {
+  body.homepage-refresh.speed-test-page .st-preview-score-label {
+    font-size: 0.7rem;
+    letter-spacing: -0.03em;
+  }
+}
+
 body.homepage-refresh.speed-test-page .st-preview-score-value-wrap {
   display: flex;
   align-items: flex-end;
