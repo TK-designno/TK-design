@@ -436,8 +436,9 @@
 .pricing-price-box {
     margin: 24px 0;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px;
+    gap: 4px 6px;
 }
 .pricing-price-value {
     font-size: 2.5rem;
@@ -474,6 +475,7 @@
 }
 .pricing-features-list li i {
     width: 18px;
+    flex-shrink: 0;
 }
 .pricing-features-list li i.fa-check-circle {
     color: #ff6a1b;

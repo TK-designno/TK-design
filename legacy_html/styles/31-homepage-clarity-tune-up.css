@@ -360,12 +360,36 @@ body#home.homepage-refresh footer .container {
         border-radius: 16px;
     }
 
+    /* Same layout on every card: number and arrow on top, text in full width below.
+       With flex-wrap the layout changed with the length of the longest word. */
     body#home.homepage-refresh .service-item {
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "id arrow"
+            "content content";
+        align-items: center;
+        gap: 16px;
+    }
+
+    body#home.homepage-refresh .service-id {
+        grid-area: id;
+    }
+
+    body#home.homepage-refresh .service-content {
+        grid-area: content;
+        min-width: 0;
+        overflow-wrap: break-word;
     }
 
     body#home.homepage-refresh .service-arrow {
+        grid-area: arrow;
         margin-left: 0;
+    }
+
+    /* The hover shift pushes the title out of line with the text below it. */
+    body#home.homepage-refresh .service-item:hover .service-content h3 {
+        transform: none;
     }
 
     body#home.homepage-refresh .process-grid {
@@ -374,6 +398,14 @@ body#home.homepage-refresh footer .container {
 
     body#home.homepage-refresh #speed-test-cta .container > .flex {
         border-radius: 16px;
+    }
+}
+
+/* Keeps «Søkemotoroptimalisering» on one line on the narrowest phones. */
+@media (max-width: 350px) {
+    body#home.homepage-refresh .service-content h3,
+    body#home.homepage-refresh .service-content h3 a {
+        font-size: 1.05rem !important;
     }
 }
 
