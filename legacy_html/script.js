@@ -300,14 +300,20 @@ function initBackToTopButton() {
     button.innerHTML = '<span aria-hidden="true">↑</span>';
 
     let bttTicking = false;
+    let lastScrollY = window.scrollY;
+    let scrollingUp = false;
+    // On small screens the button covers text, so it only shows while scrolling up.
+    const smallScreen = window.matchMedia('(max-width: 768px)');
     const toggleVisibility = () => {
         if (!bttTicking) {
             window.requestAnimationFrame(() => {
-                if (window.scrollY > 320) {
-                    button.classList.add('visible');
-                } else {
-                    button.classList.remove('visible');
+                const y = window.scrollY;
+                // Ignore tiny movements, so the button does not flicker.
+                if (Math.abs(y - lastScrollY) > 6) {
+                    scrollingUp = y < lastScrollY;
+                    lastScrollY = y;
                 }
+                button.classList.toggle('visible', y > 320 && (!smallScreen.matches || scrollingUp));
                 bttTicking = false;
             });
             bttTicking = true;
