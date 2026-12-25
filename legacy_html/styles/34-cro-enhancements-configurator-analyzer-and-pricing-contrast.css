@@ -529,7 +529,12 @@
         flex-direction: column;
     }
     .cro-progress-steps {
-        font-size: 0.76rem;
+        flex-wrap: nowrap;
+        font-size: 0.76rem !important;
+    }
+    /* Three steps fit on one line; the already ticked start label does not. */
+    .cro-progress-steps #stepIndicator0 {
+        display: none;
     }
 }
 
@@ -559,3 +564,33 @@
     color: #ff6a1b !important;
 }
 
+/* Contact form: two fields side by side, one per row on phones. */
+.contact-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+#contact-service {
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+    .contact-pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 350px) {
+    body.homepage-refresh .section-subtitle-lines {
+        grid-template-columns: 24px auto 24px;
+        column-gap: 12px;
+    }
+
+    body.homepage-refresh .section-subtitle-lines::before,
+    body.homepage-refresh .section-subtitle-lines::after {
+        width: 24px;
+        min-width: 24px;
+    }
+}

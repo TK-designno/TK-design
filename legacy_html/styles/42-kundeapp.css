@@ -345,7 +345,7 @@
 @media (max-width: 991px) {
     .kundeapp-grid,
     .kundeapp-screen {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 40px;
     }
 

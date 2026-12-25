@@ -13,7 +13,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=chat20261218">
+    <link rel="stylesheet" href="/style.css?v=mobil20261225b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="/img/logo/d.png">
 
@@ -188,18 +188,18 @@
                     </div>
 
                     <!-- Navigation Between Projects -->
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px;">
-                        <a href="/project-details?project=support" class="subpage-card" id="prevProjectLink" style="display: inline-flex; align-items: center; gap: 14px; text-decoration: none; padding: 16px 24px;">
+                    <div class="project-nav">
+                        <a href="/project-details?project=support" class="subpage-card project-nav-link" id="prevProjectLink">
                             <i class="fas fa-arrow-left" style="color: #ff6a1b;"></i>
                             <div>
                                 <span style="display: block; font-size: 0.76rem; color: #64748b; text-transform: uppercase;" data-i18n="project_details.prev_project">Forrige prosjekt</span>
                                 <strong id="prevProjectName" style="color: #11263c; font-size: 0.95rem;">Vedlikehold og videreutvikling</strong>
                             </div>
                         </a>
-                        <a href="/portefolje" class="subpage-card" style="display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; text-decoration: none; color: #11263c;" aria-label="Tilbake til prosjekter">
+                        <a href="/portefolje" class="subpage-card project-nav-all" aria-label="Tilbake til prosjekter">
                             <i class="fas fa-th"></i>
                         </a>
-                        <a href="/project-details?project=hkm" class="subpage-card" id="nextProjectLink" style="display: inline-flex; align-items: center; gap: 14px; text-decoration: none; padding: 16px 24px; text-align: right;">
+                        <a href="/project-details?project=hkm" class="subpage-card project-nav-link project-nav-next" id="nextProjectLink">
                             <div>
                                 <span style="display: block; font-size: 0.76rem; color: #64748b; text-transform: uppercase;" data-i18n="project_details.next_project">Neste prosjekt</span>
                                 <strong id="nextProjectName" style="color: #11263c; font-size: 0.95rem;">His Kingdom Ministry</strong>

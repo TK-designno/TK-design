@@ -438,7 +438,7 @@
         position: static;
     }
     .case-study-pillars {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     .blog-v2-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -454,3 +454,123 @@
     }
 }
 
+/* Previous/next project: the cards share the width on PC and stack on phones. */
+.project-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.project-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    text-decoration: none;
+}
+
+.project-nav-next {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.project-nav-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    color: #11263c;
+    text-decoration: none;
+}
+
+/* Browser storage overview on the privacy page. */
+.storage-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.storage-table th,
+.storage-table td {
+    padding: 12px 16px 12px 0;
+    border-top: 1px solid rgba(18, 55, 92, 0.08);
+    vertical-align: top;
+}
+
+.storage-table td {
+    padding-right: 0;
+}
+
+/* Three narrow columns: «Tilgjengelighetserklæring» needs a smaller size. */
+@media (min-width: 992px) {
+    body.legal-page-refresh .legal-content-grid-accessibility .legal-copy-card h2 {
+        font-size: clamp(1.25rem, 1.9vw, 1.75rem) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    /* The longest words («Søkemotoroptimalisering», «Tilgjengelighetserklæring»)
+       must fit on one line on the narrowest phones. */
+    body.service-details-page-refresh h1.subpage-title,
+    body.legal-page-refresh h1.subpage-title {
+        font-size: min(7.5vw, 40px) !important;
+    }
+
+    body.legal-page-refresh .legal-copy-card h2 {
+        font-size: min(6.2vw, 30px) !important;
+    }
+
+    .project-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .project-nav-next {
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .project-nav-all {
+        align-self: center;
+    }
+
+    .storage-table,
+    .storage-table tbody,
+    .storage-table tr,
+    .storage-table th,
+    .storage-table td {
+        display: block;
+    }
+
+    .storage-table tr {
+        padding: 14px 0;
+        border-top: 1px solid rgba(18, 55, 92, 0.08);
+    }
+
+    .storage-table th,
+    .storage-table td {
+        padding: 0;
+        border-top: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .storage-table th {
+        margin-bottom: 4px;
+    }
+
+    body.service-details-page-refresh #servicePrimaryCta {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 350px) {
+    .case-pillar-card h3 {
+        font-size: 20px !important;
+    }
+}
